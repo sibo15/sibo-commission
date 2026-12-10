@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시보 커미션</title>
+<meta name="claude:search" content="일러스트레이터 시보의 커미션 안내 웹사이트를 사진 앨범처럼 꾸민 페이지. 흰 바탕에 알록달록한 동양 문양이 떠다니고 뒤에서 커다란 눈이 깜빡이며, 왼쪽 눈을 누르면 컬러렌즈 모양 메뉴가 열리고 SD·MD·스티커 타입을 고르면 작업물이 3D 원형으로 돌아가는 앨범이 펼쳐진다. 빨강·비취색·분홍의 레트로 중화풍·일본 킷사텐 느낌, 도스샘물 픽셀 글꼴, 가격표와 메뉴판 같은 신청 안내. 커미션 시트, 포트폴리오, 링크 모음.">
+<style>
+@font-face{font-family:"PangMen";src:url(fonts/HanZi.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"DOSSaemmul";src:url(fonts/DOSSaemmul.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* VOICE  a keepsake photo album from a retro Chinese diner / Japanese kissaten — warm, playful, a little lucky
+   IDEA   a dream-space album: oriental charms drift in white air, the left eye opens a lens menu onto a turning ring of photos
+   PICTURE huge blinking eyes; left eye opens a type lens, right eye a link lens
+   COLOUR white ground with confetti-bright motifs; vermilion #d42a1e, jade #8fd0b5, label pink #f6a9c2, wood #3a2620, cream #fff6e2
+   TYPE   DOSSaemmul (pixel, one weight) for everything Korean; PangMenZhengDao Cu for the few hanzi */
+:root{color-scheme:light;--y:#f7d64a;--red:#d42a1e;--jade:#8fd0b5;--pink:#f6a9c2;--wood:#3a2620;--cream:#fff6e2;--ink:#2a1a14;--gold:#e8b53a;--mute:#7a5e4f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:20px}
+body{margin:0;color:var(--ink);font:500 16px/1.65 "DOSSaemmul","PangMen",system-ui,sans-serif;overflow-x:clip;background:#fff}
+a{color:inherit}button{font:inherit;color:inherit}
+.kr{font-family:"DOSSaemmul",sans-serif}.jp{font-family:"PangMen","DOSSaemmul",serif}
+.sign{font-family:"DOSSaemmul","PangMen",sans-serif;font-weight:700;color:var(--red);text-shadow:2px 2px 0 #fff,-2px 2px 0 #fff,2px -2px 0 #fff,-2px -2px 0 #fff,4px 5px 0 var(--gold)}
+.band{padding:clamp(80px,11vw,160px) max(7vw,24px)}
+.wrap{max-width:1040px;margin:0 auto}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}93%{transform:scaleY(.07)}96%{transform:scaleY(1)}}
+html,body,*,*::before,*::after{cursor:url(img/cursor.png) 1 15,auto!important;cursor:-webkit-image-set(url(img/cursor.png) 1x,url(img/cursor@2x.png) 2x,url(img/cursor@3x.png) 2.9x) 1 15,auto!important;cursor:image-set(url(img/cursor.png) 1x,url(img/cursor@2x.png) 2x,url(img/cursor@3x.png) 2.9x) 1 15,auto!important}
+html.press,html.press *,html.press *::before,html.press *::after{cursor:url(img/cursor2.png) 1 15,auto!important;cursor:-webkit-image-set(url(img/cursor2.png) 1x,url(img/cursor2@2x.png) 2x,url(img/cursor2@3x.png) 2.9x) 1 15,auto!important;cursor:image-set(url(img/cursor2.png) 1x,url(img/cursor2@2x.png) 2x,url(img/cursor2@3x.png) 2.9x) 1 15,auto!important}
+</style>
+</head>
+<body>
+
+<style>
+.bgm{position:fixed;right:max(2vw,14px);bottom:max(2vw,14px);z-index:30;display:flex;align-items:center;gap:8px;min-height:46px;padding:0 18px 0 14px;border-radius:99px;border:2px solid #bdbdbd;background:#fff;font:400 15px "DOSSaemmul",sans-serif;color:#111;cursor:pointer;box-shadow:0 6px 16px -8px rgba(0,0,0,.3)}
+.bgm .note{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:15px}
+.bgm[aria-pressed=true]{border-color:var(--red)}
+.bgm[aria-pressed=true] .note{animation:bop .9s ease-in-out infinite alternate}
+@keyframes bop{to{transform:translateY(-3px) rotate(-12deg)}}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#sky svg{position:absolute;width:var(--z);height:var(--z);color:var(--c);animation:drift var(--d) ease-in-out var(--l) infinite alternate;opacity:.92}
+@keyframes drift{0%{transform:translate(0,0) rotate(0) scale(1)}33%{transform:translate(calc(var(--dx)*.6),var(--dy)) rotate(calc(var(--r)*.4)) scale(1.15)}66%{transform:translate(calc(var(--dx)*-.3),calc(var(--dy)*.4)) rotate(calc(var(--r)*.75)) scale(.9)}100%{transform:translate(var(--dx),calc(var(--dy)*-.6)) rotate(var(--r)) scale(1)}}
+main,footer{position:relative;z-index:1}
+#hero{position:relative;min-height:max(100svh,640px);overflow:hidden}
+.eyes{position:absolute;left:50%;top:60%;width:min(86vw,1000px);translate:-50% -50%;z-index:1}
+.eyes.open{z-index:6}
+.eyeimg{position:relative;transform-origin:50% 64%;animation:first 2s ease-in-out .5s,blink 4.8s 3s infinite;pointer-events:none}
+.eyeimg img{display:block;width:100%}
+.tint{position:absolute;inset:0;background:var(--tint,transparent);-webkit-mask:url(img/crescent.png) 0 0/100% 100% no-repeat;mask:url(img/crescent.png) 0 0/100% 100% no-repeat;opacity:0;transition:opacity .45s,background-color .45s}
+.eyes[data-pal] .tint{opacity:1}
+.eyes{--c1:#f6a9c2;--c2:#c9b8ef;--c3:#8fd0b5;--rim:#4a3560}
+.eyes[data-pal=SD]{--c1:#ffc2cf;--c2:#f2667a;--c3:#d42a1e;--rim:#5e1414;--tint:#f2526a}
+.eyes[data-pal=MD]{--c1:#c9f3e2;--c2:#72d3b0;--c3:#2fa57c;--rim:#12473a;--tint:#3cc996}
+.eyes[data-pal=ST]{--c1:#fcd6ea;--c2:#cdb9f5;--c3:#8f74e0;--rim:#36246a;--tint:#9f7cf5}
+.eyehit{position:absolute;left:2%;top:6%;width:31%;height:90%;border:0;padding:0;background:none;border-radius:45%;cursor:pointer}
+.lens{position:absolute;left:17%;top:55%;width:clamp(230px,34%,350px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;animation:lensIn .55s cubic-bezier(.2,.9,.25,1.2)}
+@keyframes lensIn{from{transform:scale(.15) rotate(-120deg);opacity:0}}
+.iris{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.4) 0 2deg,transparent 2deg 9deg),radial-gradient(circle,transparent 0 27%,var(--c1) 28% 44%,var(--c2) 45% 62%,var(--c3) 63% 80%,var(--rim) 81% 100%);box-shadow:0 0 0 7px #fff,0 22px 44px -12px rgba(42,26,46,.45);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pupil{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0 9%,transparent 10%),#2a1a2e;display:grid;place-items:center;color:#fff;font:400 14px "DOSSaemmul",sans-serif;letter-spacing:.1em}
+.lo{display:inline-grid;place-items:center;text-decoration:none;position:absolute;translate:-50% -50%;min-height:42px;padding:0 16px;border-radius:99px;border:2px solid var(--rim);background:#fff;color:#2a1a2e;font:400 clamp(15px,1.6vw,19px) "DOSSaemmul",sans-serif;cursor:pointer;white-space:nowrap;transition:transform .2s}
+.lo:hover,.lo:focus-visible{transform:scale(1.1);background:#fff5f9}
+.eyehit.r{left:67%}
+.lens.r{left:83%}
+.lens.r .lo{padding:0 13px}
+.lo.l1{left:50%;top:13%}.lo.l2{left:83%;top:31%}.lo.l3{left:83%;top:69%}.lo.l4{left:50%;top:87%}.lo.l5{left:17%;top:69%}.lo.l6{left:17%;top:31%}
+.eyes[data-pal=X]{--c1:#d6ecff;--c2:#7fb8f0;--c3:#2f6fd6;--rim:#102a5a;--tint:#4f8fe6}
+.eyes[data-pal=KR]{--c1:#ffe0ec;--c2:#f7a3c4;--c3:#e8608f;--rim:#6a1a3a;--tint:#ee6f9c}
+.eyes[data-pal=PS]{--c1:#dcf6f7;--c2:#8fdde0;--c3:#20a3a8;--rim:#0e4448;--tint:#2bb3b8}
+.eyes[data-pal=PT]{--c1:#ffe6cf;--c2:#f9b27a;--c3:#ef7b3e;--rim:#5a2810;--tint:#f2873f}
+.eyes[data-pal=YT]{--c1:#ffd9d9;--c2:#ff8a8a;--c3:#e02424;--rim:#4a0a0a;--tint:#e83a3a}
+.eyes[data-pal=NF]{--c1:#fff3c4;--c2:#f4d36a;--c3:#e0a12a;--rim:#5a3f08;--tint:#e6ad2e}
+.lo.a{left:50%;top:15%}.lo.b{left:20%;top:72%}.lo.c{left:78%;top:72%}
+@keyframes first{0%,20%,48%,100%{transform:scaleY(1)}30%{transform:scaleY(.06)}58%{transform:scaleY(1)}66%{transform:scaleY(.06)}76%{transform:scaleY(1)}}
+.title{position:absolute;left:0;right:0;top:clamp(36px,6svh,64px);text-align:center;pointer-events:none}
+.title h1{margin:0;font:700 clamp(56px,9vw,112px)/1 "DOSSaemmul",sans-serif;letter-spacing:.04em;color:#111}
+.noren{display:inline-block;position:relative;margin-top:clamp(20px,3vw,34px);padding-top:12px;filter:drop-shadow(0 10px 12px rgba(120,20,10,.25))}
+.loops{position:absolute;top:0;left:10px;right:10px;height:18px;display:flex;justify-content:space-between}
+.loops i{width:16px;height:18px;background:#c4241a;border-radius:2px 2px 0 0}
+.nb{transform-origin:50% 0;animation:sway 3.6s ease-in-out infinite;position:relative;display:flex;align-items:center;gap:clamp(10px,1.6vw,18px);padding:clamp(20px,2.6vw,28px) clamp(16px,2.6vw,30px);background:linear-gradient(90deg,transparent calc(33.3% - .5px),rgba(255,255,255,.45) 0 calc(33.3% + .5px),transparent 0 calc(66.6% - .5px),rgba(255,255,255,.45) 0 calc(66.6% + .5px),transparent 0),#d9261c}
+.nb::before,.nb::after{content:"";position:absolute;left:8px;right:8px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='12' viewBox='0 0 18 12'%3E%3Cpath d='M1 11V1h12v7H5V4h5v2' fill='none' stroke='%23f7b2a8' stroke-width='1.3'/%3E%3C/svg%3E") repeat-x 0 0/18px 12px}
+.nb::before{top:5px}.nb::after{bottom:5px}
+@keyframes flut{0%,100%{transform:translateX(0)}30%{transform:translateX(2px) skewX(-1deg)}60%{transform:translateX(-1.5px) skewX(.8deg)}}
+@keyframes sway{0%,100%{transform:skewX(0) rotate(0) scaleY(1)}25%{transform:skewX(-2.2deg) rotate(.5deg) scaleY(.995)}55%{transform:skewX(1.4deg) rotate(-.35deg) scaleY(1.006)}78%{transform:skewX(-.8deg) rotate(.15deg)}}
+.nb b{display:inline-block;animation:flut 3.6s ease-in-out infinite;font:700 clamp(24px,4.2vw,50px)/1.15 "DOSSaemmul",sans-serif;color:#ffe81a;-webkit-text-stroke:clamp(4px,.55vw,7px) #141414;paint-order:stroke fill;letter-spacing:.05em;white-space:nowrap}
+.emb{flex:none;width:clamp(40px,4.6vw,58px);aspect-ratio:1;border-radius:50%;border:3px double #fff;display:grid;place-items:center;color:#fff;font:400 clamp(30px,3.6vw,44px)/1 "PangMen",serif}
+.side{writing-mode:vertical-rl;color:#fff;font-size:12px;letter-spacing:.15em;font-weight:700}
+.hint{margin:12px 0 0;font-size:14px;color:var(--mute)}
+@media(max-width:420px){.side{display:none}}
+@media(max-width:640px){.eyes{top:58%;width:96vw}.lens,.lens.r{left:50%;width:260px}.title{top:32px}}
+.ttl{text-align:center;margin:0 0 clamp(64px,9vw,120px)}
+.ttl h2{margin:0;font:700 clamp(34px,5.4vw,60px)/1.05 "DOSSaemmul",sans-serif;color:#111}
+.ttl .jp{display:block;font-size:15px;letter-spacing:.35em;color:var(--wood);margin-bottom:4px}
+</style>
+<div id="sky" aria-hidden="true"></div>
+<button class="bgm" id="bgmBtn" aria-pressed="true"><span class="note" aria-hidden="true">♪</span><span id="bgmTxt">음악 끄기</span></button>
+<audio id="bgm" src="music2.mp3" loop preload="auto" autoplay></audio>
+<main>
+<section id="hero" aria-label="SIBO 커미션">
+  <div class="eyes" id="eyes"><div class="eyeimg"><img src="img/eyes.png" alt=""><span class="tint"></span></div><button class="eyehit" id="eyehit" aria-label="타입 목록 보기" aria-expanded="false"></button>
+    <div class="lens" id="lens" hidden><div class="iris"></div><span class="pupil" aria-hidden="true">TYPE</span><button class="lo a" data-cat="SD" data-pal="SD">SD</button><button class="lo b" data-cat="MD" data-pal="MD">MD</button><button class="lo c" data-cat="스티커 타입" data-pal="ST">스티커 타입</button></div>
+    <button class="eyehit r" id="eyehit2" aria-label="링크 보기" aria-expanded="false"></button>
+    <div class="lens r" id="lens2" hidden><div class="iris"></div><span class="pupil" aria-hidden="true">LINK</span><a class="lo l1" href="https://x.com/Sibo0oOo" data-pal="X">X</a><a class="lo l2" href="https://kre.pe/fwYr" data-pal="KR">크레페</a><a class="lo l3" href="https://pushoong.com/ask/6125297283/" data-pal="PS">질문</a><a class="lo l4" href="https://www.postype.com/profile/@idmlhl?utm_source=link&amp;utm_medium=social&amp;utm_content=if_sh_wl&amp;utm_campaign=profile" data-pal="PT">포스타입</a><a class="lo l5" href="https://www.youtube.com/@SIBO%EC%8B%9C%EB%B3%B4" data-pal="YT">유튜브</a><a class="lo l6" href="https://notefolio.net/Sibo0oOo" data-pal="NF">노트폴리오</a></div></div>
+  <div class="title">
+    <h1>SIBO</h1>
+    <div class="noren"><div class="loops" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="nb"><span class="emb" aria-hidden="true">开</span><b>상시 개장합니다</b></div>
+    </div>
+    <p class="hint">왼쪽 눈은 타입, 오른쪽 눈은 링크예요</p>
+  </div>
+</section>
+
+<style>
+.page{position:relative}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,5vw,64px);margin:0 0 clamp(80px,10vw,130px)}
+.step{text-align:center}
+.stamp{height:84px;margin:0 auto 26px;display:grid;place-items:center;color:var(--red);font:400 88px/1 "PangMen",serif}
+.step p{margin:0;font-size:15px;line-height:1.8}.step small{color:var(--mute)}
+.tags{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),460px));gap:clamp(28px,4vw,48px);justify-content:center;margin-bottom:clamp(88px,11vw,140px)}
+.sb{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:clamp(10px,1.6vw,16px);row-gap:8px;padding:clamp(16px,2vw,22px) clamp(18px,2.6vw,28px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80' viewBox='0 0 120 80'%3E%3Cg fill='none' stroke='%23ec4a3c' stroke-width='3' stroke-linecap='round' opacity='.55'%3E%3Cpath d='M10 50c0-10 14-14 20-6 4-10 20-10 22 2 8-2 12 8 4 12H14c-4 0-6-4-4-8Zm16-2a4 4 0 1 1 6 3'/%3E%3Cpath d='M70 22c0-8 11-11 16-5 3-8 16-8 18 2 6-2 9 6 3 9H73c-3 0-5-3-3-6Zm13-1a3 3 0 1 1 5 2'/%3E%3C/g%3E%3C/svg%3E") 0 0/120px 80px,#d9261c;text-decoration:none;min-width:min(100%,400px);transition:transform .25s;box-shadow:0 10px 18px -10px rgba(120,20,10,.5)}
+.sb:hover,.sb:focus-visible{transform:translateY(-3px)}
+.sb .sm{font:700 clamp(15px,1.6vw,18px)/1.15 "DOSSaemmul",sans-serif;color:#ffe81a;-webkit-text-stroke:3px #141414;paint-order:stroke fill;text-align:center;letter-spacing:.1em}
+.sb b{font:700 clamp(34px,4.4vw,52px)/1 "DOSSaemmul",sans-serif;color:#ffe81a;-webkit-text-stroke:clamp(5px,.6vw,7px) #141414;paint-order:stroke fill;letter-spacing:.08em;white-space:nowrap}
+.sb .row{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sb .tel{display:flex;align-items:center;gap:6px;color:#2a1a14;font:700 clamp(13px,1.4vw,16px)/1.2 "DOSSaemmul",sans-serif;overflow-wrap:anywhere}
+.sb .tel svg{flex:none;width:22px;height:22px}
+.sb .badge{background:#ffe81a;color:#141414;padding:4px 10px;border-radius:4px;font:700 14px/1.2 "DOSSaemmul",sans-serif;white-space:nowrap}
+.boards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px)}
+.menu{border-radius:10px;background:#fff;border:2px solid;align-self:start}
+.menu summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(22px,3vw,32px) clamp(24px,3.6vw,40px);cursor:pointer;min-height:44px}
+.menu summary::-webkit-details-marker{display:none}
+.menu h3{margin:0;font:700 24px/1.2 "DOSSaemmul",sans-serif}
+.menu h3 span{font:600 14px "PangMen",serif;letter-spacing:.3em;margin-left:8px;opacity:.6}
+.menu summary i{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid;display:grid;place-items:center;font-style:normal;font-size:18px;line-height:1;transition:transform .25s}
+.menu[open] summary i{transform:rotate(45deg)}
+.menu ul{margin:0;padding:0 clamp(24px,3.6vw,40px) clamp(22px,3vw,34px);list-style:none}
+.menu li{padding:13px 0 13px 24px;position:relative;font-size:15px;border-top:1px dashed #ddd}
+.menu li::before{content:"✿";position:absolute;left:0;top:13px;font-size:13px}
+.menu li em{display:block;font-style:normal;font-size:13px;color:var(--mute)}
+.chalk{border-color:#bdbdbd}.chalk summary i{border-color:#bdbdbd;color:#8a8a8a}.chalk li::before{color:#9a9a9a}
+.paper{border-color:#f7c3d3}.paper summary i{border-color:#f7c3d3;color:#e07a9c}.paper li::before{color:#f29bb8}
+@media(max-width:760px){.steps,.boards{grid-template-columns:minmax(0,1fr)}.step{display:flex;gap:14px;align-items:center;text-align:left}.stamp{margin:0;flex:none;width:64px;height:64px;font-size:64px}}
+</style>
+<section class="band" id="apply">
+  <div class="wrap">
+    <div class="ttl"><h2>신청 방법</h2></div>
+    <div class="page">
+      <div class="steps">
+        <div class="step"><div class="stamp">一</div><p>오픈채팅방으로<br>신청서 전달</p></div>
+        <div class="step"><div class="stamp">二</div><p>최종 완성본 전달<br><small>입금일 기준 30일</small></p></div>
+        <div class="step"><div class="stamp">三</div><p>신청서에 기입된 캐릭터의<br>주요 특징 한에서 수정</p></div>
+      </div>
+      <div class="tags">
+        <a class="sb" href="https://open.kakao.com/o/sGK9EgTi"><span class="sm">일반<br>마감</span><b>신청하기</b><span class="row"><span class="tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.2 4.6 6.6L5.5 21l4.2-2.4c.7.1 1.5.2 2.3.2 5.5 0 10-3.6 10-8S17.5 3 12 3Z"/></svg>open.kakao.com/o/sGK9EgTi</span><span class="badge">입금일 기준 30일</span></span></a>
+        <a class="sb" href="https://open.kakao.com/o/sbCZy9Oi"><span class="sm">빠른<br>마감</span><b>신청하기</b><span class="row"><span class="tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.2 4.6 6.6L5.5 21l4.2-2.4c.7.1 1.5.2 2.3.2 5.5 0 10-3.6 10-8S17.5 3 12 3Z"/></svg>open.kakao.com/o/sbCZy9Oi</span><span class="badge">입금 기준 48시간 내</span></span></a>
+      </div>
+      <div class="boards">
+        <details class="menu chalk" open><summary><h3>신청서 주의 사항</h3><i aria-hidden="true">+</i></summary><ul>
+          <li>아래 내용이 포함되지 않은 경우 임의로 작업되며, 이후 수정이 어려운 점 양해 부탁드립니다.</li>
+          <li>타입별로 필요한 내용을 담아 신청서를 한 장으로 정리해 보내 주세요.</li>
+          <li>신청하시는 타입별로 캐릭터의 표정을 꼭 기입해 주세요. 표정은 오마카세가 어렵습니다.</li>
+          <li>컬러 팔레트는 필수입니다.<em>단색 SD가 있는 경우에는 없어도 괜찮습니다.</em></li>
+          <li>외부 링크는 받지 않고 있습니다. 이미지 파일로 보내 주세요.</li>
+          <li>특이동공이거나 머리색이 두 가지 이상인 경우, 신청서나 메시지로 꼭 알려 주세요.<em>그림체인지 캐릭터의 특징인지 헷갈릴 때가 있습니다. (예: 특이동공, 브릿지)</em></li>
+        </ul></details>
+        <details class="menu paper" open><summary><h3>그 외 안내</h3><i aria-hidden="true">+</i></summary><ul>
+          <li>개인 소장 목적이라면 자유롭게 사용하셔도 됩니다. 상업적 이용이나 나눔은 미리 문의 부탁드립니다.</li>
+          <li>캐릭터 의상의 복잡도에 따라 추가 요금을 요청드릴 수 있습니다.</li>
+          <li>전체적인 디테일은 데포르메되며, 이로 인한 수정 요청은 받지 않는 점 양해 부탁드립니다.</li>
+          <li>오마카세로 신청하신 부분은 수정이 어렵습니다.</li>
+          <li>타입에 별도 안내가 없다면 배경 투명화 파일을 함께 전달드립니다.</li>
+          <li>마감이 24시간 늦어질 경우 50%, 48시간 늦어질 경우 100% 환불해 드리며, 작업물도 함께 전달드립니다.</li>
+          <li>산엑스, 앙스타 등 공식에서 커미션을 금지한 장르는 받지 않고 있습니다. 🙇‍♀️</li>
+          <li>일부 파츠는 공유될 수 있습니다.</li>
+        </ul></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{text-align:center;padding:20px 16px 72px;font-size:13px}
+footer span{background:#fff;padding:5px 14px;border-radius:99px}
+</style>
+</main>
+<footer><span>작업물의 모든 저작권은 시보(@Sibo0oOo)에게 있습니다.</span></footer>
+
+<style>
+#viewer{position:fixed;inset:0;z-index:40;background:rgba(255,255,255,.84);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);overflow-y:auto;overscroll-behavior:contain;display:none}
+#viewer.on{display:block;animation:pop .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+.vhead{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(4vw,16px);pointer-events:none}
+.vhead>*{pointer-events:auto}
+.vl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.back{min-height:44px;padding:0 16px;border-radius:99px;border:2px solid #bdbdbd;background:#fff;font:400 16px "DOSSaemmul",sans-serif;cursor:pointer}
+.plist{max-width:980px;margin:clamp(24px,6vh,64px) auto 60px;padding:0 max(4vw,16px);display:grid;gap:clamp(18px,3vw,28px)}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(16px,3vw,32px);padding:clamp(20px,3vw,32px);background:#fff;border:2px solid #bdbdbd;border-radius:10px;cursor:pointer;text-align:left;transition:border-color .2s,transform .2s}
+.pick:hover,.pick:focus-visible{border-color:var(--red);transform:translateY(-2px)}
+.pick h3{margin:0 0 10px;font:700 clamp(22px,2.8vw,30px)/1.2 "DOSSaemmul",sans-serif}
+.pick .bowlw{margin:4px 0 10px}
+.pick .row{display:flex;gap:8px}
+.pick .row img{height:clamp(64px,9vw,96px);width:auto;border:3px solid #fff;border-radius:3px;box-shadow:0 3px 10px -4px rgba(58,38,32,.35)}
+.pick .soon{font:400 14px "DOSSaemmul",sans-serif;color:#9c9c9c;border:1.5px dashed #ccc;border-radius:6px;padding:14px 18px}
+.pick .go{font:700 18px "DOSSaemmul",sans-serif;color:var(--red);white-space:nowrap}
+@media(max-width:640px){.pick{grid-template-columns:minmax(0,1fr)}.pick .row{overflow-x:auto}}
+.vt{background:var(--red);color:#fff;padding:8px 18px;border-radius:99px;font:700 22px/1.1 "DOSSaemmul",sans-serif}
+.vt span{font:600 14px "PangMen",serif;margin-left:8px;letter-spacing:.2em;color:var(--gold)}
+.x{width:48px;height:48px;border-radius:50%;border:3px solid #fff;background:var(--wood);color:#fff;font-size:22px;cursor:pointer}
+.stage{position:relative;height:min(62svh,560px);perspective:2400px;touch-action:pan-y;cursor:grab;user-select:none;overflow:hidden}
+.ring{position:absolute;left:50%;top:43%;transform-style:preserve-3d}
+.card{position:absolute;left:0;top:0;transform-style:preserve-3d;cursor:zoom-in}
+.card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:4px solid #fff;border-radius:3px;box-shadow:0 4px 14px -4px rgba(58,38,32,.35);background:#fff}
+.card>img.b{transform:rotateY(180deg) scaleX(-1)}
+.types{max-width:980px;margin:22px auto 60px;padding:0 max(4vw,16px);display:grid;gap:20px}
+.tcard{background:#fff;border:2px solid #bdbdbd;border-radius:10px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(16px,3vw,32px)}
+.tcard h3{margin:0;font:700 clamp(24px,3vw,32px)/1.2 "DOSSaemmul",sans-serif}
+.bowlw{position:relative;display:inline-block;margin:6px 0 10px;line-height:0}
+.bowlw b{position:absolute;left:50%;top:47%;translate:-50% -50%;color:#c93a33;font:400 22px/1 "DOSSaemmul",sans-serif;white-space:nowrap;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 5px #fff,0 0 8px #fff}
+.bowl{display:block;width:130px;height:auto;opacity:.55;filter:drop-shadow(0 4px 6px rgba(80,40,40,.25))}
+.sum{display:flex;flex-wrap:wrap;gap:6px}
+.sum span{border:1.5px solid var(--wood);border-radius:99px;padding:3px 12px;font-size:13px}
+.thumbs .soon{font:400 14px "DOSSaemmul",sans-serif;color:#9c9c9c;border:1.5px dashed #ccc;border-radius:6px;padding:14px 18px}
+.thumbs{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.thumbs img{width:76px;height:76px;object-fit:cover;border:3px solid #fff;border-radius:3px;cursor:zoom-in;box-shadow:0 2px 0 rgba(0,0,0,.1)}
+.tcard ul{margin:0;padding:0;list-style:none}
+.tcard li{padding:8px 0 8px 22px;position:relative;font-size:15px;border-bottom:1px dashed rgba(58,38,32,.25)}
+.tcard li:last-child{border:0}
+.tcard li::before{content:"・";position:absolute;left:4px;top:8px;color:var(--red);font-weight:700}
+.tcard li.opt::before{content:"＋";left:0}
+.tcard li.opt{color:var(--red);font-weight:600}
+#lb{position:fixed;inset:0;z-index:60;background:rgba(42,26,20,.82);display:none;place-items:center;padding:20px;cursor:zoom-out}
+#lb.on{display:grid}
+#lb img{max-width:min(92vw,900px);max-height:86svh;border:10px solid #fff;border-bottom-width:44px;border-radius:2px;background:#fff}
+@media(max-width:700px){.tcard{grid-template-columns:minmax(0,1fr)}.stage{height:min(52svh,440px)}}
+</style>
+<div id="viewer" role="dialog" aria-modal="true" aria-labelledby="vt">
+  <div class="vhead"><div class="vl"><button class="back" id="vback" hidden>← 타입 목록</button><div class="vt" id="vt"></div></div><button class="x" id="vx" aria-label="앨범 닫기">✕</button></div>
+  <div class="stage" id="stage"><div class="ring" id="ring"></div></div>
+  <div class="plist" id="plist" hidden></div>
+  <div class="types" id="types"></div>
+</div>
+<div id="lb" aria-hidden="true"><img id="lbImg" alt=""></div>
+
+<script>
+{
+const T=[
+ {cat:'SD',name:'배경화면 타입',price:'2인 3.5',sum:['휴대폰 배경화면','상징 아이템 4개 이상'],img:['sd1','sd2','sd3','sd4','wp1','wp2','wp3','wp4','wp5','wp6','wp7','wp8','wp9','wp10','wp11','wp12'],
+  need:['배경화면 캡처본 부탁드립니다. 시계나 화면 비율을 알기 위함이며 작업 후에는 삭제합니다.','휴대폰 규격 외로는 받지 않습니다 (노트북, 아이패드 등).','캐릭터 자료 및 상징 아이템 4개 이상 첨부해 주세요. 상징 아이템은 배치에 따라 가감하며 작업합니다.','배경투명화 파일 전달 드립니다.'],
+  opt:['빠른마감 (48시간 내) +1.5','편집본: 빠른마감 신청 시 또는 +0.2']},
+ {cat:'SD',name:'번쩍 쪼꼬미 타입',price:'2인 7.0',sum:['자유포즈 SD 2 + 배경 + 프레임'],img:['sd5','sd6','sd7'],
+  need:['인물 자료, 배경 레퍼런스, 상징 아이템을 3–5개 보내주세요 (작업하면서 가감합니다).','신청서는 인물 자료 한 장, 배경 레퍼런스+상징 아이템 한 장, 총 2장으로 정리 부탁드립니다.','포즈 오마카세 시 표정 범위를 꼭 알려주세요.','캐릭터만 있는 파일 / 배경 파일 / 테두리 파일 / 전체 파일을 전달드립니다.','배경·인물 복잡도에 따라 추가요금이 있습니다.'],
+  opt:['의상 오마카세 (2인) +0.4','빠른마감 (48시간) +2.0']},
+ {cat:'SD',name:'빼빼로 데이 타입',price:'3.0',sum:['포즈·크기·위치 고정','텍스트 8글자'],img:['pp1','pp2','pp3','pp4','pp5','pp6','pp7','pp8','pp9','pp10','pp11','pp12','pp13','pp14','pp15','pp16','pp17','pp18','pp19','pp20','pp21','pp22','pp23','pp24','pp25','pp26','pp27','pp28'],
+  need:['text에는 8글자까지 가능합니다. (영/일 추천)','고정: 포즈 / 모든 요소의 크기 및 위치','고정X: 표정 / 의상 / 빼빼로 컬러(오마카세 가능) / 의자(오마카세만 가능)'],
+  opt:['의상 오마카세 (2인) +0.2','빠른마감 (48시간 내) +1.0']},
+ {cat:'SD',name:'쫑긋 쪼꼬미 타입',price:'3.5',sum:['상징 아이템 3~5개','포즈 오마카세 가능'],img:['jj1','jj2','jj3','jj4','jj5'],
+  need:['상징 아이템을 3~5개 보내 주세요. 작업하면서 가감할 수 있습니다.','포즈는 오마카세가 가능합니다.','상징 아이템과 표정은 오마카세가 어렵습니다.'],
+  opt:['의상 오마카세 +0.3','빠른마감 +1.0']},
+ {cat:'SD',name:'1일 1회정 타입',price:'1.5',sum:['위치·구성 고정','움짤 옵션'],img:['dd1','dd2'],
+  need:['고정: 위치, 구성','고정X: 캐릭터','편집본 전달드립니다.'],
+  opt:['의상 오마카세 +0.2','움짤 +0.3','빠른마감 (48시간 내) +1.0']},
+ {cat:'MD',name:'젓가락 타입',price:'4.0',sum:['포즈 자유'],img:['cs1','cs2','cs3','cs4','cs5','cs6','cs7','cs8'],
+  need:['신청서에 캐릭터 자료, 표정 기입 부탁드립니다.','캐릭터만 있는 배경 투명화 파일도 전달드립니다.'],
+  opt:['의상 오마카세 (2인) +0.5','빠른마감 +1.5']},
+ {cat:'스티커 타입',name:'스티커 타입',price:'7.5',sum:['SD 2 + LD 2','랜덤 배치'],img:['st1','st2','st3','st4','st5','st6','st7','st8','st9'],
+  need:['구성 및 배치는 랜덤입니다.','기본 구성: SD 2 (오브제 위주의 SD) / LD 2 (전신·반신·두상 구성에 따라 다르게 들어갑니다).','캐릭터 자료 및 상징 아이템 4개 이상 첨부해 주세요. 상징 아이템은 배치에 따라 가감하며 작업합니다.'],
+  opt:['의상 오마카세 (2인) +0.5','빠른마감 (48시간 내) +2.0']},
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* floating motifs */
+const M={
+ plum:'<g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="2.6" fill="#fff"/>',
+ cloud:'<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M3 16h15.5a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6-1.4A4 4 0 0 0 3.6 12 2 2 0 0 0 3 16Zm6-4a2 2 0 1 1 2.5 1.9"/>',
+ coin:'<path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm-3 7v6h6V9Z"/>',
+ fan:'<path fill="currentColor" d="M12 20 2.5 9.5A13.5 13.5 0 0 1 21.5 9.5Z"/><path stroke="#fff" stroke-width="1.2" d="M12 20 7 5.8M12 20V4.6M12 20l5-14.2"/>',
+ lantern:'<rect x="9" y="2" width="6" height="2.5" rx="1" fill="currentColor"/><ellipse cx="12" cy="11.5" rx="7.5" ry="7" fill="currentColor"/><path d="M12 4.5v14M8 5.8c-2 3.5-2 8 0 11.4M16 5.8c2 3.5 2 8 0 11.4" stroke="#fff" stroke-width="1" fill="none" opacity=".7"/><path d="M12 18.5v4" stroke="currentColor" stroke-width="2"/>',
+ fuku:'<rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)" fill="currentColor"/><text x="12" y="16" text-anchor="middle" font-size="10" font-family="PangMen,serif" font-weight="800" fill="#fff">福</text>',
+ wave:'<g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 20a10 10 0 0 1 20 0"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/><path d="M9 20a3 3 0 0 1 6 0"/></g>',
+ ginkgo:'<path fill="currentColor" d="M12 21V14L3.5 7.5A10 10 0 0 1 20.5 7.5L12 14Z"/><path d="M12 14v8" stroke="currentColor" stroke-width="1.6"/><path d="M12 5.5V14" stroke="#fff" stroke-width="1.2"/>',
+ knot:'<g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6.5" y="6.5" width="11" height="11" transform="rotate(45 12 12)"/><rect x="9.3" y="9.3" width="5.4" height="5.4" transform="rotate(45 12 12)"/></g><path d="M12 19.8V23" stroke="currentColor" stroke-width="2"/>',
+ sakura:'<g fill="currentColor">'+[0,72,144,216,288].map(a=>`<path transform="rotate(${a} 12 12)" d="M12 12C9 9 9.5 4 11 2.5l1 1.5 1-1.5C14.5 4 15 9 12 12Z"/>`).join('')+'</g>'
+};
+const keys=Object.keys(M),cols=['#d42a1e','#2fa57c','#f07aa6','#e8a92a','#ef7b3e','#4f9fe0','#9b7be0','#20a3a8'];
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const n=innerWidth<640?28:54;
+document.getElementById('sky').innerHTML=Array.from({length:n},(_,i)=>{
+ const k=keys[i%keys.length],c=cols[Math.floor(rnd()*cols.length)];
+ return `<svg viewBox="0 0 24 24" style="left:${(rnd()*96).toFixed(1)}%;top:${(rnd()*94).toFixed(1)}%;--z:${Math.round(14+rnd()*22)}px;--c:${c};--d:${(4.5+rnd()*5).toFixed(1)}s;--l:-${(rnd()*9).toFixed(1)}s;--dx:${Math.round((rnd()<.5?-1:1)*(70+rnd()*130))}px;--dy:${Math.round((rnd()<.5?-1:1)*(50+rnd()*90))}px;--r:${Math.round((rnd()<.5?-1:1)*(120+rnd()*240))}deg">${M[k]}</svg>`}).join('');
+
+
+
+/* lightbox */
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
+const zoom=k=>{lbImg.src=`img/${k}.jpg`;lb.classList.add('on')};
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+
+/* viewer + ring */
+const V=document.getElementById('viewer'),ring=document.getElementById('ring'),stage=document.getElementById('stage');
+let items=[],N=0,step=0,R=300,cur=0,target=0,auto=true,dragging=false,lastX=0,moved=0,raf=0,opener=null;
+let vel=0,foc=0,fv=0,engaged=false,idleT=0;
+const engage=()=>{engaged=true;clearTimeout(idleT);idleT=setTimeout(()=>{engaged=false},6000)};
+const snap=()=>{if(engaged&&step)target=Math.round(target/step)*step};
+const rm=false;
+const TILT=55;
+const AR={wp1:460/1000,wp2:461/1000,wp3:462/1000,wp4:468/1000,wp5:461/1000,wp6:460/1000,wp7:460/1000,wp8:460/1000,wp9:466/1000,wp10:461/1000,wp11:461/1000,wp12:461/1000,pp21:1000/714,pp22:1000/714,pp23:1000/714,pp24:1000/714,pp25:1000/714,pp26:1000/714,pp27:1000/714,pp28:1000/714,pp1:1000/714,pp2:1000/714,pp3:1000/714,pp4:1000/714,pp5:1000/714,pp6:1000/714,pp7:1000/714,pp8:1000/714,pp9:1000/714,pp10:1000/714,pp11:1000/714,pp12:1000/714,pp13:1000/714,pp14:1000/714,pp15:1000/714,pp16:1000/714,pp17:1000/714,pp18:1000/714,pp19:1000/714,pp20:1000/714,jj1:4/3,jj2:4/3,jj3:4/3,jj4:4/3,jj5:4/3,dd1:1200/900,dd2:1200/900,cs1:1086/1200,cs2:1200/984,cs3:1148/1200,cs4:1200/1149,cs5:1049/1200,cs6:1049/1200,cs7:1049/1200,cs8:1200/992,st1:4/3,st2:4/3,st3:4/3,st4:4/3,st5:4/3,st6:4/3,st7:4/3,st8:4/3,st9:4/3,sd1:272/596,sd2:272/596,sd3:272/596,sd4:796/596,sd5:796/596,sd6:796/596,sd7:796/596};
+let BOOST=0,CH=0;
+function place(){
+ if(!N)return;const cs=ring.children;
+ for(let i=0;i<cs.length;i++){const d=((i*step-cur)%360+540)%360-180;const g=Math.min(step*.5,40);const w=Math.exp(-(d/g)*(d/g))*foc;const sk=Math.max(-6,Math.min(6,vel*1.6))*(1-w*.6);
+  cs[i].style.transform=`translate(-50%,-50%) rotateY(${i*step}deg) translateZ(${R+w*R*.6}px) rotateY(${N<2?0:TILT*(1-w)}deg) translateY(${-w*CH*(BOOST*.85+.45)}px) scale(${(1+BOOST*w)/(1+BOOST)}) skewY(${sk}deg)`;cs[i].style.zIndex=Math.round(w*100)}
+}
+function layout(){
+ if(!N)return;const W=stage.clientWidth,H=stage.clientHeight;
+ let ch=Math.min(H*(N>=2&&N<=3?.42:(W<600?.5:.6)),W<600?260:380);
+ const fit=c=>{const ws=items.map(k=>c*AR[k]),mx=Math.max(...ws);const r=N<2?0:Math.max(N<=3?Math.max(mx*1.1,c*1.45):mx*.6,ws.reduce((a,w)=>a+w*1.05+c*.35,0)/(2*Math.PI));return {ws,mx,r}};
+ let f=fit(ch);const lim=W*(W<600?.44:.36);
+ if(f.r+f.mx/2>lim){ch*=lim/(f.r+f.mx/2);f=fit(ch)}
+ R=f.r;
+  CH=ch;BOOST=N<2?0:Math.max(.35,Math.min(5,(H*(W<600?.55:.52))/ch-1,(W*.82)/(ch*Math.max(...items.map(k=>AR[k])))-1));
+ [...ring.children].forEach((c,i)=>{c.style.width=Math.round(f.ws[i]*(1+BOOST))+'px';c.style.height=Math.round(ch*(1+BOOST))+'px'});place();
+}
+const ro=new ResizeObserver(layout);ro.observe(stage);
+const bowl=p=>`<span class="bowlw"><img class="bowl" src="img/plate.png" alt=""><b>${esc(p)}</b></span>`;
+function card(t){return `<article class="tcard"><div><h3>${esc(t.name)}</h3>${bowl(t.price)}<div class="sum">${t.sum.map(s=>`<span>${esc(s)}</span>`).join('')}</div><div class="thumbs">${t.img.length?'':'<span class="soon">그림 준비 중</span>'}${t.img.map(k=>`<img src="img/${k}.jpg" data-k="${k}" alt="${esc(t.name)} 예시">`).join('')}</div></div><ul>${t.need.map(n=>`<li>${esc(n)}</li>`).join('')}${t.opt.map(n=>`<li class="opt">${esc(n)}</li>`).join('')}</ul></article>`}
+const plist=document.getElementById('plist'),vback=document.getElementById('vback'),typesEl=document.getElementById('types');
+let curTs=[];
+function showType(t){
+ items=t.img.slice();N=items.length;step=360/N;cur=target=0;vel=0;foc=0;fv=0;engaged=false;
+ ring.innerHTML=items.map(k=>`<div class="card" data-k="${k}"><img src="img/${k}.jpg" alt="" draggable="false"><img class="b" src="img/${k}.jpg" alt="" draggable="false"></div>`).join('');
+ document.getElementById('vt').textContent=(curTs.length>1||t.cat==='MD')?`${t.cat} · ${t.name}`:t.cat;
+ typesEl.innerHTML=card(t);plist.hidden=true;typesEl.hidden=false;stage.hidden=!N;vback.hidden=!(curTs.length>1||t.cat==='MD');
+ V.scrollTop=0;layout();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
+}
+function showList(cat){
+ cancelAnimationFrame(raf);N=0;ring.innerHTML='';stage.hidden=true;typesEl.hidden=true;vback.hidden=true;
+ document.getElementById('vt').textContent=cat;
+ plist.innerHTML=curTs.map((t,i)=>`<button class="pick" data-i="${i}"><div><h3>${esc(t.name)}</h3>${bowl(t.price)}<div class="row">${t.img.length?t.img.slice(0,4).map(k=>`<img src="img/${k}.jpg" alt="">`).join(''):'<span class="soon">그림 준비 중</span>'}</div></div><span class="go">보기 →</span></button>`).join('');
+ plist.hidden=false;V.scrollTop=0;
+}
+function open(cat,btn){
+ opener=btn;curTs=T.filter(t=>t.cat===cat);
+ V.classList.add('on');document.body.style.overflow='hidden';
+ if(curTs.length>1||cat==='MD')showList(cat);else showType(curTs[0]);
+ document.getElementById('vx').focus();
+}
+/* ping-pong click: noise-excited resonances (hollow celluloid ring + table knock), then a softer second bounce */
+let ac=null,nbuf=null;
+function hit(t,gain){
+ const src=ac.createBufferSource();src.buffer=nbuf;
+ const out=ac.createGain();out.gain.value=gain;out.connect(ac.destination);
+ [[3700+Math.random()*400,18,1],[1150+Math.random()*120,9,.75],[6200,6,.25]].forEach(([f,q,g])=>{
+  const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q;
+  const gg=ac.createGain();gg.gain.value=g*q*.35;src.connect(bp).connect(gg).connect(out)});
+ src.start(t);
+}
+function tock(){try{
+ ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+ if(!nbuf){const n=Math.floor(ac.sampleRate*.03);nbuf=ac.createBuffer(1,n,ac.sampleRate);const d=nbuf.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(ac.sampleRate*.0035));}
+ const t=ac.currentTime+.005;hit(t,.9);hit(t+.105+Math.random()*.02,.38);
+}catch(e){}}
+document.addEventListener('pointerdown',tock,true);
+
+/* background music (shamisen loop) */
+const bgm=document.getElementById('bgm'),bb=document.getElementById('bgmBtn'),bt=document.getElementById('bgmTxt');bgm.volume=.6;
+const setB=on=>{bb.setAttribute('aria-pressed',on);bt.textContent=on?'음악 끄기':'음악 켜기'};
+let want=true;
+const tryPlay=()=>{if(want&&bgm.paused)bgm.play().then(()=>setB(true)).catch(()=>{})};
+tryPlay();
+const kick=()=>{tryPlay();if(!bgm.paused||!want){['pointerdown','keydown','touchstart','scroll','wheel'].forEach(t=>removeEventListener(t,kick,true))}};
+['pointerdown','keydown','touchstart','scroll','wheel'].forEach(t=>addEventListener(t,kick,{capture:true,passive:true}));
+bb.addEventListener('click',e=>{e.stopPropagation();if(want){want=false;bgm.pause();setB(false)}else{want=true;bgm.play().then(()=>setB(true)).catch(()=>{})}});
+/* colour-lens menus: left eye = types, right eye = links */
+const eyesEl=document.getElementById('eyes'),eh=document.getElementById('eyehit');
+const LZ=[[document.getElementById('lens'),eh],[document.getElementById('lens2'),document.getElementById('eyehit2')]];
+const anyOpen=()=>LZ.some(([l])=>!l.hidden);
+const setLens=(idx,on)=>{LZ.forEach(([l,h],k)=>{const v=on&&k===idx;l.hidden=!v;h.setAttribute('aria-expanded',v)});eyesEl.classList.toggle('open',anyOpen())};
+let chosen='';const pal=p=>{if(p)eyesEl.dataset.pal=p;else delete eyesEl.dataset.pal};
+LZ.forEach(([l,h],k)=>{
+ h.addEventListener('click',()=>setLens(k,l.hidden));
+ l.addEventListener('pointerover',e=>{const b=e.target.closest('.lo');if(b)pal(b.dataset.pal)});
+ l.addEventListener('focusin',e=>{const b=e.target.closest('.lo');if(b)pal(b.dataset.pal)});
+ l.addEventListener('pointerleave',()=>pal(chosen));
+ l.addEventListener('click',e=>{const b=e.target.closest('.lo');if(!b)return;chosen=b.dataset.pal;pal(chosen);
+  if(b.dataset.cat){setLens(k,false);open(b.dataset.cat,h)}});
+});
+document.addEventListener('click',e=>{if(anyOpen()&&!e.target.closest('#eyes'))setLens(-1,false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&anyOpen())setLens(-1,false)});
+plist.addEventListener('click',e=>{const p=e.target.closest('.pick');if(p)showType(curTs[+p.dataset.i])});
+vback.addEventListener('click',()=>showList(curTs[0].cat));
+function close(){V.classList.remove('on');document.body.style.overflow='';cancelAnimationFrame(raf);if(opener)opener.focus({focusVisible:false})}
+document.getElementById('vx').onclick=close;
+typesEl.addEventListener('click',e=>{const i=e.target.closest('img[data-k]');if(i)zoom(i.dataset.k)});
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(lb.classList.contains('on'))lb.classList.remove('on');else if(V.classList.contains('on'))close();return}
+ if(!V.classList.contains('on'))return;
+ if(e.key==='ArrowRight'){engage();target=Math.round(target/step)*step+step}if(e.key==='ArrowLeft'){engage();target=Math.round(target/step)*step-step}
+});
+stage.addEventListener('pointerdown',e=>{dragging=true;moved=0;lastX=e.clientX;stage.style.cursor='grabbing'});
+addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX;lastX=e.clientX;moved+=Math.abs(dx);if(moved>6)engage();target-=dx*.3});
+addEventListener('pointerup',()=>{if(dragging){target-=vel*4;snap()}dragging=false;stage.style.cursor=''});
+stage.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey){e.preventDefault();engage();target+=(e.deltaX||e.deltaY)*.15;clearTimeout(stage._w);stage._w=setTimeout(snap,140)}},{passive:false});
+stage.addEventListener('click',e=>{const c=e.target.closest('.card');if(c&&moved<6)zoom(c.dataset.k)});
+function tick(){
+ if(N<2)target=0;else if(auto&&!dragging&&!engaged)target+=.12;
+ vel+=(target-cur)*(dragging?.22:.075);vel*=dragging?.55:.8;cur+=vel;
+ fv+=((engaged?1:0)-foc)*.09;fv*=.74;foc=Math.max(0,foc+fv);
+ ring.style.transform=`rotateX(-24deg) rotateY(${-cur}deg)`;place();
+ raf=requestAnimationFrame(tick);
+}
+}
+(()=>{const h=document.documentElement;new Image().src='img/cursor2.png';
+addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')h.classList.add('press')},true);
+['pointerup','pointercancel','blur'].forEach(t=>addEventListener(t,()=>h.classList.remove('press'),true));})();
+</script>
+</body>
+</html>
