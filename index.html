@@ -27,6 +27,8 @@ a{color:inherit}button{font:inherit;color:inherit}
 @keyframes blink{0%,90%,100%{transform:scaleY(1)}93%{transform:scaleY(.07)}96%{transform:scaleY(1)}}
 html,body,*,*::before,*::after{cursor:url(cursor.png) 1 15,auto!important;cursor:-webkit-image-set(url(cursor.png) 1x,url(cursor@2x.png) 2x,url(cursor@3x.png) 2.9x) 1 15,auto!important;cursor:image-set(url(cursor.png) 1x,url(cursor@2x.png) 2x,url(cursor@3x.png) 2.9x) 1 15,auto!important}
 html.press,html.press *,html.press *::before,html.press *::after{cursor:url(cursor2.png) 1 15,auto!important;cursor:-webkit-image-set(url(cursor2.png) 1x,url(cursor2@2x.png) 2x,url(cursor2@3x.png) 2.9x) 1 15,auto!important;cursor:image-set(url(cursor2.png) 1x,url(cursor2@2x.png) 2x,url(cursor2@3x.png) 2.9x) 1 15,auto!important}
+.rv{opacity:0;transform:translateY(28px);filter:blur(4px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1),filter .9s ease;transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none;filter:none}
 </style>
 </head>
 <body>
@@ -106,7 +108,6 @@ main,footer{position:relative;z-index:1}
     <div class="noren"><div class="loops" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="nb"><span class="emb" aria-hidden="true">开</span><b>상시 개장합니다</b></div>
     </div>
-    <p class="hint">왼쪽 눈은 타입, 오른쪽 눈은 링크예요</p>
   </div>
 </section>
 
@@ -125,7 +126,10 @@ main,footer{position:relative;z-index:1}
 .sb .tel{display:flex;align-items:center;gap:6px;color:#2a1a14;font:700 clamp(13px,1.4vw,16px)/1.2 "DOSSaemmul",sans-serif;overflow-wrap:anywhere}
 .sb .tel svg{flex:none;width:22px;height:22px}
 .sb .badge{background:#ffe81a;color:#141414;padding:4px 10px;border-radius:4px;font:700 14px/1.2 "DOSSaemmul",sans-serif;white-space:nowrap}
-.boards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px)}
+.boards{display:grid;grid-template-columns:minmax(0,1fr);max-width:960px;margin:0 auto}
+.menu .sub{display:block}
+.menu h4{display:inline-block;margin:0 0 6px clamp(24px,3.6vw,40px);padding:6px 16px;border-radius:99px;background:var(--red);color:#fff;font:700 16px/1.2 "DOSSaemmul",sans-serif;letter-spacing:.06em}
+.menu .sub+.sub{margin-top:clamp(10px,1.6vw,18px)}
 .menu{border-radius:10px;background:#fff;border:2px solid;align-self:start}
 .menu summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(22px,3vw,32px) clamp(24px,3.6vw,40px);cursor:pointer;min-height:44px}
 .menu summary::-webkit-details-marker{display:none}
@@ -155,15 +159,16 @@ main,footer{position:relative;z-index:1}
         <a class="sb" href="https://open.kakao.com/o/sbCZy9Oi"><span class="sm">빠른<br>마감</span><b>신청하기</b><span class="row"><span class="tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.2 4.6 6.6L5.5 21l4.2-2.4c.7.1 1.5.2 2.3.2 5.5 0 10-3.6 10-8S17.5 3 12 3Z"/></svg>open.kakao.com/o/sbCZy9Oi</span><span class="badge">입금 기준 48시간 내</span></span></a>
       </div>
       <div class="boards">
-        <details class="menu chalk" open><summary><h3>신청서 주의 사항</h3><i aria-hidden="true">+</i></summary><ul>
+        <details class="menu chalk" open><summary><h3>주의 사항</h3><i aria-hidden="true">+</i></summary>
+          <div class="sub"><h4>신청서</h4><ul>
           <li>아래 내용이 포함되지 않은 경우 임의로 작업되며, 이후 수정이 어려운 점 양해 부탁드립니다.</li>
           <li>타입별로 필요한 내용을 담아 신청서를 한 장으로 정리해 보내 주세요.</li>
           <li>신청하시는 타입별로 캐릭터의 표정을 꼭 기입해 주세요. 표정은 오마카세가 어렵습니다.</li>
           <li>컬러 팔레트는 필수입니다.<em>단색 SD가 있는 경우에는 없어도 괜찮습니다.</em></li>
           <li>외부 링크는 받지 않고 있습니다. 이미지 파일로 보내 주세요.</li>
           <li>특이동공이거나 머리색이 두 가지 이상인 경우, 신청서나 메시지로 꼭 알려 주세요.<em>그림체인지 캐릭터의 특징인지 헷갈릴 때가 있습니다. (예: 특이동공, 브릿지)</em></li>
-        </ul></details>
-        <details class="menu paper" open><summary><h3>그 외 안내</h3><i aria-hidden="true">+</i></summary><ul>
+        </ul></div>
+          <div class="sub"><h4>그 외</h4><ul>
           <li>개인 소장 목적이라면 자유롭게 사용하셔도 됩니다. 상업적 이용이나 나눔은 미리 문의 부탁드립니다.</li>
           <li>캐릭터 의상의 복잡도에 따라 추가 요금을 요청드릴 수 있습니다.</li>
           <li>전체적인 디테일은 데포르메되며, 이로 인한 수정 요청은 받지 않는 점 양해 부탁드립니다.</li>
@@ -172,7 +177,8 @@ main,footer{position:relative;z-index:1}
           <li>마감이 24시간 늦어질 경우 50%, 48시간 늦어질 경우 100% 환불해 드리며, 작업물도 함께 전달드립니다.</li>
           <li>산엑스, 앙스타 등 공식에서 커미션을 금지한 장르는 받지 않고 있습니다. 🙇‍♀️</li>
           <li>일부 파츠는 공유될 수 있습니다.</li>
-        </ul></details>
+        </ul></div>
+        </details>
       </div>
     </div>
   </div>
@@ -413,6 +419,10 @@ function tick(){
 (()=>{const h=document.documentElement;new Image().src='cursor2.png';
 addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')h.classList.add('press')},true);
 ['pointerup','pointercancel','blur'].forEach(t=>addEventListener(t,()=>h.classList.remove('press'),true));})();
+(()=>{const sel=['#apply .ttl','#apply .step','#apply .sb','#apply .menu summary','#apply .menu li','footer span'];
+const els=[];sel.forEach(q=>document.querySelectorAll(q).forEach((e,k)=>{e.classList.add('rv');e.style.setProperty('--d',(q.includes('step')||q.includes('.sb')?k*.15:0)+'s');els.push(e)}));
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -12% 0px',threshold:.15});
+els.forEach(e=>io.observe(e));})();
 </script>
 </body>
 </html>
