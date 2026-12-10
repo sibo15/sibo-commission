@@ -29,6 +29,16 @@ html,body,*,*::before,*::after{cursor:url(cursor.png) 1 15,auto!important;cursor
 html.press,html.press *,html.press *::before,html.press *::after{cursor:url(cursor2.png) 1 15,auto!important;cursor:-webkit-image-set(url(cursor2.png) 1x,url(cursor2@2x.png) 2x,url(cursor2@3x.png) 2.9x) 1 15,auto!important;cursor:image-set(url(cursor2.png) 1x,url(cursor2@2x.png) 2x,url(cursor2@3x.png) 2.9x) 1 15,auto!important}
 .rv{opacity:0;transform:translateY(28px);filter:blur(4px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1),filter .9s ease;transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none;filter:none}
+.tnote{display:block;margin:2px 0 10px;font:400 13px/1.4 "DOSSaemmul",sans-serif;color:#8a7a74;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tnote:hover{color:var(--red)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(44%,190px),1fr));gap:clamp(14px,2.4vw,26px)}
+.gi{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:10px 10px 14px;background:#fff;border:2px solid #e2e2e2;border-radius:10px;cursor:pointer;text-align:center;transition:border-color .2s,transform .2s;font:inherit;color:inherit}
+.gi:hover,.gi:focus-visible{border-color:var(--red);transform:translateY(-3px)}
+.gimg{display:block;aspect-ratio:1;border-radius:6px;overflow:hidden;background:#f6f6f6}
+.gimg img{width:100%;height:100%;object-fit:cover;display:block}
+.gimg i{display:grid;place-items:center;height:100%;font:400 13px "DOSSaemmul",sans-serif;font-style:normal;color:#a8a8a8;border:1.5px dashed #d2d2d2;border-radius:6px;box-sizing:border-box}
+.gcat{font:400 12px "DOSSaemmul",sans-serif;color:var(--red);letter-spacing:.08em;margin-top:4px}
+.gi b{font:700 clamp(15px,1.6vw,18px)/1.3 "DOSSaemmul",sans-serif}
 </style>
 </head>
 <body>
@@ -67,13 +77,14 @@ main,footer{position:relative;z-index:1}
 .lens.r{left:83%}
 .lens.r .lo{padding:0 13px}
 .lo.l1{left:50%;top:13%}.lo.l2{left:83%;top:31%}.lo.l3{left:83%;top:69%}.lo.l4{left:50%;top:87%}.lo.l5{left:17%;top:69%}.lo.l6{left:17%;top:31%}
+.eyes[data-pal=ALL]{--c1:#fff1c7;--c2:#f5c85a;--c3:#e09a1e;--rim:#5a3a08;--tint:#f0b030}
 .eyes[data-pal=X]{--c1:#d6ecff;--c2:#7fb8f0;--c3:#2f6fd6;--rim:#102a5a;--tint:#4f8fe6}
 .eyes[data-pal=KR]{--c1:#ffe0ec;--c2:#f7a3c4;--c3:#e8608f;--rim:#6a1a3a;--tint:#ee6f9c}
 .eyes[data-pal=PS]{--c1:#dcf6f7;--c2:#8fdde0;--c3:#20a3a8;--rim:#0e4448;--tint:#2bb3b8}
 .eyes[data-pal=PT]{--c1:#ffe6cf;--c2:#f9b27a;--c3:#ef7b3e;--rim:#5a2810;--tint:#f2873f}
 .eyes[data-pal=YT]{--c1:#ffd9d9;--c2:#ff8a8a;--c3:#e02424;--rim:#4a0a0a;--tint:#e83a3a}
 .eyes[data-pal=NF]{--c1:#fff3c4;--c2:#f4d36a;--c3:#e0a12a;--rim:#5a3f08;--tint:#e6ad2e}
-.lo.a{left:50%;top:15%}.lo.b{left:20%;top:72%}.lo.c{left:78%;top:72%}
+.lo.a{left:34%;top:24%}.lo.b{left:66%;top:24%}.lo.c{left:28%;top:76%}.lo.d{left:73%;top:76%}
 @keyframes first{0%,20%,48%,100%{transform:scaleY(1)}30%{transform:scaleY(.06)}58%{transform:scaleY(1)}66%{transform:scaleY(.06)}76%{transform:scaleY(1)}}
 .title{position:absolute;left:0;right:0;top:clamp(36px,6svh,64px);text-align:center;pointer-events:none}
 .title h1{margin:clamp(44px,6vw,72px) 0 0;font:700 clamp(56px,9vw,112px)/1 "DOSSaemmul",sans-serif;letter-spacing:.04em;color:#111}
@@ -90,7 +101,7 @@ main,footer{position:relative;z-index:1}
 .side{writing-mode:vertical-rl;color:#fff;font-size:12px;letter-spacing:.15em;font-weight:700}
 .hint{margin:12px 0 0;font-size:14px;color:var(--mute)}
 @media(max-width:420px){.side{display:none}}
-@media(max-width:640px){.eyes{top:53%;width:96vw}.lens,.lens.r{left:50%;width:260px}.title{top:32px}}
+@media(max-width:640px){.lo{padding:0 12px}.eyes{top:53%;width:96vw}.lens,.lens.r{left:50%;width:260px}.title{top:32px}}
 .ttl{text-align:center;margin:0 0 clamp(64px,9vw,120px)}
 .ttl h2{margin:0;font:700 clamp(34px,5.4vw,60px)/1.05 "DOSSaemmul",sans-serif;color:#111}
 .ttl .jp{display:block;font-size:15px;letter-spacing:.35em;color:var(--wood);margin-bottom:4px}
@@ -101,7 +112,7 @@ main,footer{position:relative;z-index:1}
 <main>
 <section id="hero" aria-label="SIBO 커미션">
   <div class="eyes" id="eyes"><div class="eyeimg"><img src="eyes.png" alt=""><span class="tint"></span></div><button class="eyehit" id="eyehit" aria-label="타입 목록 보기" aria-expanded="false"></button>
-    <div class="lens" id="lens" hidden><div class="iris"></div><span class="pupil" aria-hidden="true">TYPE</span><button class="lo a" data-cat="SD" data-pal="SD">SD</button><button class="lo b" data-cat="MD" data-pal="MD">MD</button><button class="lo c" data-cat="스티커 타입" data-pal="ST">스티커 타입</button></div>
+    <div class="lens" id="lens" hidden><div class="iris"></div><span class="pupil" aria-hidden="true">TYPE</span><button class="lo a" data-cat="SD" data-pal="SD">SD</button><button class="lo b" data-cat="MD" data-pal="MD">MD</button><button class="lo c" data-cat="스티커 타입" data-pal="ST">스티커 타입</button><button class="lo d" data-cat="ALL" data-pal="ALL">타입 목록</button></div>
     <button class="eyehit r" id="eyehit2" aria-label="링크 보기" aria-expanded="false"></button>
     <div class="lens r" id="lens2" hidden><div class="iris"></div><span class="pupil" aria-hidden="true">LINK</span><a class="lo l1" href="https://x.com/Sibo0oOo" data-pal="X">X</a><a class="lo l2" href="https://kre.pe/fwYr" data-pal="KR">크레페</a><a class="lo l3" href="https://pushoong.com/ask/6125297283/" data-pal="PS">질문</a><a class="lo l4" href="https://www.postype.com/profile/@idmlhl?utm_source=link&amp;utm_medium=social&amp;utm_content=if_sh_wl&amp;utm_campaign=profile" data-pal="PT">포스타입</a><a class="lo l5" href="https://www.youtube.com/@SIBO%EC%8B%9C%EB%B3%B4" data-pal="YT">유튜브</a><a class="lo l6" href="https://notefolio.net/Sibo0oOo" data-pal="NF">노트폴리오</a></div></div>
   <div class="title">
@@ -215,6 +226,7 @@ footer span{background:#fff;padding:5px 14px;border-radius:99px}
 .x{width:48px;height:48px;border-radius:50%;border:3px solid #fff;background:var(--wood);color:#fff;font-size:22px;cursor:pointer}
 .stage{position:relative;height:min(62svh,560px);perspective:2400px;touch-action:pan-y;cursor:grab;user-select:none;overflow:hidden}
 .ring{position:absolute;left:50%;top:43%;transform-style:preserve-3d}
+@media(max-width:600px){.ring{top:50%}}
 .card{position:absolute;left:0;top:0;transform-style:preserve-3d;cursor:zoom-in}
 .card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:4px solid #fff;border-radius:3px;box-shadow:0 4px 14px -4px rgba(58,38,32,.35);background:#fff}
 .card>img.b{transform:rotateY(180deg) scaleX(-1)}
@@ -263,9 +275,14 @@ const T=[
  {cat:'SD',name:'쫑긋 쪼꼬미 타입',price:'3.5',sum:['상징 아이템 3~5개','포즈 오마카세 가능'],img:['jj1','jj2','jj3','jj4','jj5'],
   need:['상징 아이템을 3~5개 보내 주세요. 작업하면서 가감할 수 있습니다.','포즈는 오마카세가 가능합니다.','상징 아이템과 표정은 오마카세가 어렵습니다.'],
   opt:['의상 오마카세 +0.3','빠른마감 +1.0']},
- {cat:'SD',name:'1일 1회정 타입',price:'1.5',sum:['위치·구성 고정','움짤 옵션'],img:['dd1','dd2'],
+ {cat:'SD',name:'1일 1회정 타입',price:'1.5',sum:['위치·구성 고정'],img:['dd1','dd2'],
   need:['고정: 위치, 구성','고정X: 캐릭터','편집본 전달드립니다.'],
-  opt:['의상 오마카세 +0.2','움짤 +0.3','빠른마감 (48시간 내) +1.0']},
+  opt:['의상 오마카세 +0.2','빠른마감 (48시간 내) +1.0']},
+ {cat:'SD',name:'끼인 뽀시래기 타입',price:'',sum:[],img:[],need:[],opt:[],note:'상세 내용 크레페에서 확인 가능',href:'https://kre.pe/fwYr'},
+ {cat:'SD',name:'바짝 쪼꼬미 타입',price:'1.0',sum:[],img:[],need:[],opt:[]},
+ {cat:'SD',name:'니하오 타입',price:'1.4',sum:[],img:[],need:[],opt:[]},
+ {cat:'동물화',name:'쿨쿨 타입',price:'1.4',sum:[],img:[],need:[],opt:[]},
+ {cat:'SD',name:'크레페 타입',price:'0.6',sum:[],img:[],need:[],opt:[]},
  {cat:'MD',name:'젓가락 타입',price:'4.0',sum:['포즈 자유'],img:['cs1','cs2','cs3','cs4','cs5','cs6','cs7','cs8'],
   need:['신청서에 캐릭터 자료, 표정 기입 부탁드립니다.','캐릭터만 있는 배경 투명화 파일도 전달드립니다.'],
   opt:['의상 오마카세 (2인) +0.4','빠른마감 +1.5']},
@@ -311,11 +328,11 @@ const snap=()=>{if(engaged&&step)target=Math.round(target/step)*step};
 const rm=false;
 const TILT=55;
 const AR={wp1:460/1000,wp2:461/1000,wp3:462/1000,wp4:468/1000,wp5:461/1000,wp6:460/1000,wp7:460/1000,wp8:460/1000,wp9:466/1000,wp10:461/1000,wp11:461/1000,wp12:461/1000,pp21:1000/714,pp22:1000/714,pp23:1000/714,pp24:1000/714,pp25:1000/714,pp26:1000/714,pp27:1000/714,pp28:1000/714,pp1:1000/714,pp2:1000/714,pp3:1000/714,pp4:1000/714,pp5:1000/714,pp6:1000/714,pp7:1000/714,pp8:1000/714,pp9:1000/714,pp10:1000/714,pp11:1000/714,pp12:1000/714,pp13:1000/714,pp14:1000/714,pp15:1000/714,pp16:1000/714,pp17:1000/714,pp18:1000/714,pp19:1000/714,pp20:1000/714,jj1:4/3,jj2:4/3,jj3:4/3,jj4:4/3,jj5:4/3,dd1:1200/900,dd2:1200/900,cs1:1086/1200,cs2:1200/984,cs3:1148/1200,cs4:1200/1149,cs5:1049/1200,cs6:1049/1200,cs7:1049/1200,cs8:1200/992,st1:4/3,st2:4/3,st3:4/3,st4:4/3,st5:4/3,st6:4/3,st7:4/3,st8:4/3,st9:4/3,sd1:272/596,sd2:272/596,sd3:272/596,sd4:796/596,sd5:796/596,sd6:796/596,sd7:796/596};
-let BOOST=0,CH=0;
+let BOOST=0,CH=0,LF=.85;
 function place(){
  if(!N)return;const cs=ring.children;
  for(let i=0;i<cs.length;i++){const d=((i*step-cur)%360+540)%360-180;const g=Math.min(step*.5,40);const w=Math.exp(-(d/g)*(d/g))*foc;const sk=Math.max(-6,Math.min(6,vel*1.6))*(1-w*.6);
-  cs[i].style.transform=`translate(-50%,-50%) rotateY(${i*step}deg) translateZ(${R+w*R*.6}px) rotateY(${N<2?0:TILT*(1-w)}deg) translateY(${-w*CH*(BOOST*.85+.45)}px) scale(${(1+BOOST*w)/(1+BOOST)}) skewY(${sk}deg)`;cs[i].style.zIndex=Math.round(w*100)}
+  cs[i].style.transform=`translate(-50%,-50%) rotateY(${i*step}deg) translateZ(${R+w*R*.6}px) rotateY(${N<2?0:TILT*(1-w)}deg) translateY(${-w*CH*(BOOST*LF+.45)}px) scale(${(1+BOOST*w)/(1+BOOST)}) skewY(${sk}deg)`;cs[i].style.zIndex=Math.round(w*100)}
 }
 function layout(){
  if(!N)return;const W=stage.clientWidth,H=stage.clientHeight;
@@ -324,29 +341,36 @@ function layout(){
  let f=fit(ch);const lim=W*(W<600?.44:.36);
  if(f.r+f.mx/2>lim){ch*=lim/(f.r+f.mx/2);f=fit(ch)}
  R=f.r;
-  CH=ch;BOOST=N<2?0:Math.max(.35,Math.min(5,(H*(W<600?.55:.52))/ch-1,(W*.82)/(ch*Math.max(...items.map(k=>AR[k])))-1));
+  CH=ch;LF=W<600?.5:.85;BOOST=N<2?0:Math.max(.35,Math.min(5,(H*(W<600?.55:.52))/ch-1,(W*.82)/(ch*Math.max(...items.map(k=>AR[k])))-1));
  [...ring.children].forEach((c,i)=>{c.style.width=Math.round(f.ws[i]*(1+BOOST))+'px';c.style.height=Math.round(ch*(1+BOOST))+'px'});place();
 }
 const ro=new ResizeObserver(layout);ro.observe(stage);
-const bowl=p=>`<span class="bowlw"><img class="bowl" src="plate.png" alt=""><b>${esc(p)}</b></span>`;
-function card(t){return `<article class="tcard"><div><h3>${esc(t.name)}</h3>${bowl(t.price)}<div class="sum">${t.sum.map(s=>`<span>${esc(s)}</span>`).join('')}</div><div class="thumbs">${t.img.length?'':'<span class="soon">그림 준비 중</span>'}${t.img.map(k=>`<img src="${k}.jpg" data-k="${k}" alt="${esc(t.name)} 예시">`).join('')}</div></div><ul>${t.need.map(n=>`<li>${esc(n)}</li>`).join('')}${t.opt.map(n=>`<li class="opt">${esc(n)}</li>`).join('')}</ul></article>`}
+const bowl=p=>p?`<span class="bowlw"><img class="bowl" src="plate.png" alt=""><b>${esc(p)}</b></span>`:'';
+const note=(t,tag)=>t.note?(tag==='a'?`<a class="tnote" href="${t.href}" target="_blank" rel="noopener">${esc(t.note)} ↗</a>`:`<span class="tnote" role="link" tabindex="0" data-href="${t.href}">${esc(t.note)} ↗</span>`):'';
+function card(t){return `<article class="tcard"><div><h3>${esc(t.name)}</h3>${bowl(t.price)}${note(t,'a')}<div class="sum">${t.sum.map(s=>`<span>${esc(s)}</span>`).join('')}</div><div class="thumbs">${t.img.length?'':'<span class="soon">그림 준비 중</span>'}${t.img.map(k=>`<img src="${k}.jpg" data-k="${k}" alt="${esc(t.name)} 예시">`).join('')}</div></div><ul>${t.need.map(n=>`<li>${esc(n)}</li>`).join('')}${t.opt.map(n=>`<li class="opt">${esc(n)}</li>`).join('')}</ul></article>`}
 const plist=document.getElementById('plist'),vback=document.getElementById('vback'),typesEl=document.getElementById('types');
-let curTs=[];
+let curTs=[],curT=null;
+const LS=(()=>{try{return JSON.parse(localStorage.getItem('sibo_last')||'{}')}catch(e){return {}}})();
+const saveLS=()=>{try{localStorage.setItem('sibo_last',JSON.stringify(LS))}catch(e){}};
+const thumb=t=>(LS[t.name]&&t.img.includes(LS[t.name]))?LS[t.name]:t.img[0];
+const thumbs=t=>{const f=thumb(t);return [f,...t.img.filter(k=>k!==f)]};
 function showType(t){
- items=t.img.slice();N=items.length;step=360/N;cur=target=0;vel=0;foc=0;fv=0;engaged=false;
+ curT=t;
+ items=t.img.slice();N=items.length;step=360/N;cur=target=Math.max(0,items.indexOf(thumb(t)))*step;vel=0;foc=0;fv=0;engaged=false;
  ring.innerHTML=items.map(k=>`<div class="card" data-k="${k}"><img src="${k}.jpg" alt="" draggable="false"><img class="b" src="${k}.jpg" alt="" draggable="false"></div>`).join('');
  document.getElementById('vt').textContent=(curTs.length>1||t.cat==='MD')?`${t.cat} · ${t.name}`:t.cat;
- typesEl.innerHTML=card(t);plist.hidden=true;typesEl.hidden=false;stage.hidden=!N;vback.hidden=!(curTs.length>1||t.cat==='MD');
+ typesEl.innerHTML=card(t);plist.hidden=true;typesEl.hidden=false;stage.hidden=!N;vback.hidden=!(fromAll||curTs.length>1||t.cat==='MD');vback.textContent=fromAll?'← 전체 목록':'← 타입 목록';
  V.scrollTop=0;layout();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
 }
 function showList(cat){
- cancelAnimationFrame(raf);N=0;ring.innerHTML='';stage.hidden=true;typesEl.hidden=true;vback.hidden=true;
+ fromAll=false;cancelAnimationFrame(raf);N=0;ring.innerHTML='';stage.hidden=true;typesEl.hidden=true;vback.hidden=true;
  document.getElementById('vt').textContent=cat;
- plist.innerHTML=curTs.map((t,i)=>`<button class="pick" data-i="${i}"><div><h3>${esc(t.name)}</h3>${bowl(t.price)}<div class="row">${t.img.length?t.img.slice(0,4).map(k=>`<img src="${k}.jpg" alt="">`).join(''):'<span class="soon">그림 준비 중</span>'}</div></div><span class="go">보기 →</span></button>`).join('');
+ plist.innerHTML=curTs.map((t,i)=>`<button class="pick" data-i="${i}"><div><h3>${esc(t.name)}</h3>${bowl(t.price)}${note(t)}<div class="row">${t.img.length?thumbs(t).slice(0,4).map(k=>`<img src="${k}.jpg" alt="">`).join(''):'<span class="soon">그림 준비 중</span>'}</div></div><span class="go">보기 →</span></button>`).join('');
  plist.hidden=false;V.scrollTop=0;
 }
 function open(cat,btn){
- opener=btn;curTs=T.filter(t=>t.cat===cat);
+ opener=btn;fromAll=false;if(cat==='ALL'){V.classList.add('on');document.body.style.overflow='hidden';showAll();document.getElementById('vx').focus();return}
+ curTs=T.filter(t=>t.cat===cat);
  V.classList.add('on');document.body.style.overflow='hidden';
  if(curTs.length>1||cat==='MD')showList(cat);else showType(curTs[0]);
  document.getElementById('vx').focus();
@@ -385,7 +409,7 @@ const anyOpen=()=>LZ.some(([l])=>!l.hidden);
 const setLens=(idx,on)=>{LZ.forEach(([l,h],k)=>{const v=on&&k===idx;l.hidden=!v;h.setAttribute('aria-expanded',v)});eyesEl.classList.toggle('open',anyOpen())};
 let chosen='';const pal=p=>{if(p)eyesEl.dataset.pal=p;else delete eyesEl.dataset.pal};
 LZ.forEach(([l,h],k)=>{
- h.addEventListener('click',()=>setLens(k,l.hidden));
+ h.addEventListener('click',()=>{if(k===0){setLens(-1,false);chosen='ALL';pal('ALL');open('ALL',h)}else setLens(k,l.hidden)});
  l.addEventListener('pointerover',e=>{const b=e.target.closest('.lo');if(b)pal(b.dataset.pal)});
  l.addEventListener('focusin',e=>{const b=e.target.closest('.lo');if(b)pal(b.dataset.pal)});
  l.addEventListener('pointerleave',()=>pal(chosen));
@@ -394,8 +418,19 @@ LZ.forEach(([l,h],k)=>{
 });
 document.addEventListener('click',e=>{if(anyOpen()&&!e.target.closest('#eyes'))setLens(-1,false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&anyOpen())setLens(-1,false)});
-plist.addEventListener('click',e=>{const p=e.target.closest('.pick');if(p)showType(curTs[+p.dataset.i])});
-vback.addEventListener('click',()=>showList(curTs[0].cat));
+plist.addEventListener('click',e=>{const n=e.target.closest('.tnote[data-href]');if(n){e.stopPropagation();open_(n.dataset.href);return}
+ const g=e.target.closest('.gi');if(g){const t=T[+g.dataset.t];curTs=T.filter(x=>x.cat===t.cat);fromAll=true;showType(t);return}
+ const p=e.target.closest('.pick');if(p)showType(curTs[+p.dataset.i])});
+plist.addEventListener('keydown',e=>{const n=e.target.closest('.tnote[data-href]');if(n&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();open_(n.dataset.href)}});
+const open_=h=>window.open(h,'_blank','noopener');
+let fromAll=false;
+function showAll(){
+ cancelAnimationFrame(raf);N=0;ring.innerHTML='';stage.hidden=true;typesEl.hidden=true;vback.hidden=true;fromAll=false;
+ document.getElementById('vt').textContent='타입 목록';
+ plist.innerHTML='<div class="tgrid">'+T.map((t,i)=>`<button class="gi" data-t="${i}"><span class="gimg">${t.img.length?`<img src="${thumb(t)}.jpg" alt="">`:'<i>그림 준비 중</i>'}</span><span class="gcat">${esc(t.cat==='스티커 타입'?'스티커':t.cat)}</span><b>${esc(t.name)}</b></button>`).join('')+'</div>';
+ plist.hidden=false;V.scrollTop=0;
+}
+vback.addEventListener('click',()=>fromAll?showAll():showList(curTs[0].cat));
 function close(){V.classList.remove('on');document.body.style.overflow='';cancelAnimationFrame(raf);if(opener)opener.focus({focusVisible:false})}
 document.getElementById('vx').onclick=close;
 typesEl.addEventListener('click',e=>{const i=e.target.closest('img[data-k]');if(i)zoom(i.dataset.k)});
@@ -414,6 +449,7 @@ function tick(){
  vel+=(target-cur)*(dragging?.22:.075);vel*=dragging?.55:.8;cur+=vel;
  fv+=((engaged?1:0)-foc)*.09;fv*=.74;foc=Math.max(0,foc+fv);
  ring.style.transform=`rotateX(-24deg) rotateY(${-cur}deg)`;place();
+ if(curT&&N>0&&engaged){const fi=((Math.round(cur/step)%N)+N)%N,k=items[fi];if(LS[curT.name]!==k){LS[curT.name]=k;saveLS()}}
  raf=requestAnimationFrame(tick);
 }
 }
