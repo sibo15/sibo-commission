@@ -44,7 +44,8 @@ html.press,html.press *,html.press *::before,html.press *::after{cursor:url(curs
 @keyframes drift{0%{transform:translate(0,0) rotate(0) scale(1)}33%{transform:translate(calc(var(--dx)*.6),var(--dy)) rotate(calc(var(--r)*.4)) scale(1.15)}66%{transform:translate(calc(var(--dx)*-.3),calc(var(--dy)*.4)) rotate(calc(var(--r)*.75)) scale(.9)}100%{transform:translate(var(--dx),calc(var(--dy)*-.6)) rotate(var(--r)) scale(1)}}
 main,footer{position:relative;z-index:1}
 #hero{position:relative;min-height:max(100svh,640px);overflow:hidden}
-.eyes{position:absolute;left:50%;top:60%;width:min(86vw,1000px);translate:-50% -50%;z-index:1}
+.eyes{position:absolute;left:50%;top:56%;width:min(86vw,1000px);translate:-50% -50%;z-index:1}
+@media(min-width:700px){.eyes{top:62%}}
 .eyes.open{z-index:6}
 .eyeimg{position:relative;transform-origin:50% 64%;animation:first 2s ease-in-out .5s,blink 4.8s 3s infinite;pointer-events:none}
 .eyeimg img{display:block;width:100%}
@@ -75,8 +76,8 @@ main,footer{position:relative;z-index:1}
 .lo.a{left:50%;top:15%}.lo.b{left:20%;top:72%}.lo.c{left:78%;top:72%}
 @keyframes first{0%,20%,48%,100%{transform:scaleY(1)}30%{transform:scaleY(.06)}58%{transform:scaleY(1)}66%{transform:scaleY(.06)}76%{transform:scaleY(1)}}
 .title{position:absolute;left:0;right:0;top:clamp(36px,6svh,64px);text-align:center;pointer-events:none}
-.title h1{margin:0;font:700 clamp(56px,9vw,112px)/1 "DOSSaemmul",sans-serif;letter-spacing:.04em;color:#111}
-.noren{display:inline-block;position:relative;margin-top:clamp(20px,3vw,34px);padding-top:12px;filter:drop-shadow(0 10px 12px rgba(120,20,10,.25))}
+.title h1{margin:clamp(44px,6vw,72px) 0 0;font:700 clamp(56px,9vw,112px)/1 "DOSSaemmul",sans-serif;letter-spacing:.04em;color:#111}
+.noren{display:inline-block;position:relative;margin-top:0;padding-top:12px;filter:drop-shadow(0 10px 12px rgba(120,20,10,.25))}
 .loops{position:absolute;top:0;left:10px;right:10px;height:18px;display:flex;justify-content:space-between}
 .loops i{width:16px;height:18px;background:#c4241a;border-radius:2px 2px 0 0}
 .nb{transform-origin:50% 0;animation:sway 3.6s ease-in-out infinite;position:relative;display:flex;align-items:center;gap:clamp(10px,1.6vw,18px);padding:clamp(20px,2.6vw,28px) clamp(16px,2.6vw,30px);background:linear-gradient(90deg,transparent calc(33.3% - .5px),rgba(255,255,255,.45) 0 calc(33.3% + .5px),transparent 0 calc(66.6% - .5px),rgba(255,255,255,.45) 0 calc(66.6% + .5px),transparent 0),#d9261c}
@@ -89,7 +90,7 @@ main,footer{position:relative;z-index:1}
 .side{writing-mode:vertical-rl;color:#fff;font-size:12px;letter-spacing:.15em;font-weight:700}
 .hint{margin:12px 0 0;font-size:14px;color:var(--mute)}
 @media(max-width:420px){.side{display:none}}
-@media(max-width:640px){.eyes{top:58%;width:96vw}.lens,.lens.r{left:50%;width:260px}.title{top:32px}}
+@media(max-width:640px){.eyes{top:53%;width:96vw}.lens,.lens.r{left:50%;width:260px}.title{top:32px}}
 .ttl{text-align:center;margin:0 0 clamp(64px,9vw,120px)}
 .ttl h2{margin:0;font:700 clamp(34px,5.4vw,60px)/1.05 "DOSSaemmul",sans-serif;color:#111}
 .ttl .jp{display:block;font-size:15px;letter-spacing:.35em;color:var(--wood);margin-bottom:4px}
@@ -104,10 +105,10 @@ main,footer{position:relative;z-index:1}
     <button class="eyehit r" id="eyehit2" aria-label="링크 보기" aria-expanded="false"></button>
     <div class="lens r" id="lens2" hidden><div class="iris"></div><span class="pupil" aria-hidden="true">LINK</span><a class="lo l1" href="https://x.com/Sibo0oOo" data-pal="X">X</a><a class="lo l2" href="https://kre.pe/fwYr" data-pal="KR">크레페</a><a class="lo l3" href="https://pushoong.com/ask/6125297283/" data-pal="PS">질문</a><a class="lo l4" href="https://www.postype.com/profile/@idmlhl?utm_source=link&amp;utm_medium=social&amp;utm_content=if_sh_wl&amp;utm_campaign=profile" data-pal="PT">포스타입</a><a class="lo l5" href="https://www.youtube.com/@SIBO%EC%8B%9C%EB%B3%B4" data-pal="YT">유튜브</a><a class="lo l6" href="https://notefolio.net/Sibo0oOo" data-pal="NF">노트폴리오</a></div></div>
   <div class="title">
-    <h1>SIBO</h1>
     <div class="noren"><div class="loops" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="nb"><span class="emb" aria-hidden="true">开</span><b>상시 개장합니다</b></div>
     </div>
+    <h1>SIBO</h1>
   </div>
 </section>
 
@@ -423,6 +424,10 @@ addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')h.classList.add('p
 const els=[];sel.forEach(q=>document.querySelectorAll(q).forEach((e,k)=>{e.classList.add('rv');e.style.setProperty('--d',(q.includes('step')||q.includes('.sb')?k*.15:0)+'s');els.push(e)}));
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -12% 0px',threshold:.15});
 els.forEach(e=>io.observe(e));})();
+(()=>{const h=document.querySelector('.title h1'),n=document.querySelector('.title .noren'),e=document.getElementById('eyes');
+const fit=()=>{h.style.marginTop='0px';const nb=n.getBoundingClientRect().bottom,ht=h.getBoundingClientRect().height,et=e.getBoundingClientRect().top;
+h.style.marginTop=Math.max(8,(et-nb-ht)/2)+'px'};
+fit();addEventListener('resize',fit);addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);})();
 </script>
 </body>
 </html>
