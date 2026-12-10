@@ -6,8 +6,8 @@
 <title>시보 커미션</title>
 <meta name="claude:search" content="일러스트레이터 시보의 커미션 안내 웹사이트를 사진 앨범처럼 꾸민 페이지. 흰 바탕에 알록달록한 동양 문양이 떠다니고 뒤에서 커다란 눈이 깜빡이며, 왼쪽 눈을 누르면 컬러렌즈 모양 메뉴가 열리고 SD·MD·스티커 타입을 고르면 작업물이 3D 원형으로 돌아가는 앨범이 펼쳐진다. 빨강·비취색·분홍의 레트로 중화풍·일본 킷사텐 느낌, 도스샘물 픽셀 글꼴, 가격표와 메뉴판 같은 신청 안내. 커미션 시트, 포트폴리오, 링크 모음.">
 <style>
-@font-face{font-family:"PangMen";src:url(fonts/HanZi.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"DOSSaemmul";src:url(fonts/DOSSaemmul.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"PangMen";src:url(HanZi.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"DOSSaemmul";src:url(DOSSaemmul.woff2) format("woff2");font-weight:100 900;font-display:swap}
 /* VOICE  a keepsake photo album from a retro Chinese diner / Japanese kissaten — warm, playful, a little lucky
    IDEA   a dream-space album: oriental charms drift in white air, the left eye opens a lens menu onto a turning ring of photos
    PICTURE huge blinking eyes; left eye opens a type lens, right eye a link lens
@@ -25,8 +25,8 @@ a{color:inherit}button{font:inherit;color:inherit}
 .wrap{max-width:1040px;margin:0 auto}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 @keyframes blink{0%,90%,100%{transform:scaleY(1)}93%{transform:scaleY(.07)}96%{transform:scaleY(1)}}
-html,body,*,*::before,*::after{cursor:url(img/cursor.png) 1 15,auto!important;cursor:-webkit-image-set(url(img/cursor.png) 1x,url(img/cursor@2x.png) 2x,url(img/cursor@3x.png) 2.9x) 1 15,auto!important;cursor:image-set(url(img/cursor.png) 1x,url(img/cursor@2x.png) 2x,url(img/cursor@3x.png) 2.9x) 1 15,auto!important}
-html.press,html.press *,html.press *::before,html.press *::after{cursor:url(img/cursor2.png) 1 15,auto!important;cursor:-webkit-image-set(url(img/cursor2.png) 1x,url(img/cursor2@2x.png) 2x,url(img/cursor2@3x.png) 2.9x) 1 15,auto!important;cursor:image-set(url(img/cursor2.png) 1x,url(img/cursor2@2x.png) 2x,url(img/cursor2@3x.png) 2.9x) 1 15,auto!important}
+html,body,*,*::before,*::after{cursor:url(cursor.png) 1 15,auto!important;cursor:-webkit-image-set(url(cursor.png) 1x,url(cursor@2x.png) 2x,url(cursor@3x.png) 2.9x) 1 15,auto!important;cursor:image-set(url(cursor.png) 1x,url(cursor@2x.png) 2x,url(cursor@3x.png) 2.9x) 1 15,auto!important}
+html.press,html.press *,html.press *::before,html.press *::after{cursor:url(cursor2.png) 1 15,auto!important;cursor:-webkit-image-set(url(cursor2.png) 1x,url(cursor2@2x.png) 2x,url(cursor2@3x.png) 2.9x) 1 15,auto!important;cursor:image-set(url(cursor2.png) 1x,url(cursor2@2x.png) 2x,url(cursor2@3x.png) 2.9x) 1 15,auto!important}
 </style>
 </head>
 <body>
@@ -46,7 +46,7 @@ main,footer{position:relative;z-index:1}
 .eyes.open{z-index:6}
 .eyeimg{position:relative;transform-origin:50% 64%;animation:first 2s ease-in-out .5s,blink 4.8s 3s infinite;pointer-events:none}
 .eyeimg img{display:block;width:100%}
-.tint{position:absolute;inset:0;background:var(--tint,transparent);-webkit-mask:url(img/crescent.png) 0 0/100% 100% no-repeat;mask:url(img/crescent.png) 0 0/100% 100% no-repeat;opacity:0;transition:opacity .45s,background-color .45s}
+.tint{position:absolute;inset:0;background:var(--tint,transparent);-webkit-mask:url(crescent.png) 0 0/100% 100% no-repeat;mask:url(crescent.png) 0 0/100% 100% no-repeat;opacity:0;transition:opacity .45s,background-color .45s}
 .eyes[data-pal] .tint{opacity:1}
 .eyes{--c1:#f6a9c2;--c2:#c9b8ef;--c3:#8fd0b5;--rim:#4a3560}
 .eyes[data-pal=SD]{--c1:#ffc2cf;--c2:#f2667a;--c3:#d42a1e;--rim:#5e1414;--tint:#f2526a}
@@ -97,7 +97,7 @@ main,footer{position:relative;z-index:1}
 <audio id="bgm" src="music2.mp3" loop preload="auto" autoplay></audio>
 <main>
 <section id="hero" aria-label="SIBO 커미션">
-  <div class="eyes" id="eyes"><div class="eyeimg"><img src="img/eyes.png" alt=""><span class="tint"></span></div><button class="eyehit" id="eyehit" aria-label="타입 목록 보기" aria-expanded="false"></button>
+  <div class="eyes" id="eyes"><div class="eyeimg"><img src="eyes.png" alt=""><span class="tint"></span></div><button class="eyehit" id="eyehit" aria-label="타입 목록 보기" aria-expanded="false"></button>
     <div class="lens" id="lens" hidden><div class="iris"></div><span class="pupil" aria-hidden="true">TYPE</span><button class="lo a" data-cat="SD" data-pal="SD">SD</button><button class="lo b" data-cat="MD" data-pal="MD">MD</button><button class="lo c" data-cat="스티커 타입" data-pal="ST">스티커 타입</button></div>
     <button class="eyehit r" id="eyehit2" aria-label="링크 보기" aria-expanded="false"></button>
     <div class="lens r" id="lens2" hidden><div class="iris"></div><span class="pupil" aria-hidden="true">LINK</span><a class="lo l1" href="https://x.com/Sibo0oOo" data-pal="X">X</a><a class="lo l2" href="https://kre.pe/fwYr" data-pal="KR">크레페</a><a class="lo l3" href="https://pushoong.com/ask/6125297283/" data-pal="PS">질문</a><a class="lo l4" href="https://www.postype.com/profile/@idmlhl?utm_source=link&amp;utm_medium=social&amp;utm_content=if_sh_wl&amp;utm_campaign=profile" data-pal="PT">포스타입</a><a class="lo l5" href="https://www.youtube.com/@SIBO%EC%8B%9C%EB%B3%B4" data-pal="YT">유튜브</a><a class="lo l6" href="https://notefolio.net/Sibo0oOo" data-pal="NF">노트폴리오</a></div></div>
@@ -292,7 +292,7 @@ document.getElementById('sky').innerHTML=Array.from({length:n},(_,i)=>{
 
 /* lightbox */
 const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
-const zoom=k=>{lbImg.src=`img/${k}.jpg`;lb.classList.add('on')};
+const zoom=k=>{lbImg.src=`${k}.jpg`;lb.classList.add('on')};
 lb.addEventListener('click',()=>lb.classList.remove('on'));
 
 /* viewer + ring */
@@ -321,13 +321,13 @@ function layout(){
  [...ring.children].forEach((c,i)=>{c.style.width=Math.round(f.ws[i]*(1+BOOST))+'px';c.style.height=Math.round(ch*(1+BOOST))+'px'});place();
 }
 const ro=new ResizeObserver(layout);ro.observe(stage);
-const bowl=p=>`<span class="bowlw"><img class="bowl" src="img/plate.png" alt=""><b>${esc(p)}</b></span>`;
-function card(t){return `<article class="tcard"><div><h3>${esc(t.name)}</h3>${bowl(t.price)}<div class="sum">${t.sum.map(s=>`<span>${esc(s)}</span>`).join('')}</div><div class="thumbs">${t.img.length?'':'<span class="soon">그림 준비 중</span>'}${t.img.map(k=>`<img src="img/${k}.jpg" data-k="${k}" alt="${esc(t.name)} 예시">`).join('')}</div></div><ul>${t.need.map(n=>`<li>${esc(n)}</li>`).join('')}${t.opt.map(n=>`<li class="opt">${esc(n)}</li>`).join('')}</ul></article>`}
+const bowl=p=>`<span class="bowlw"><img class="bowl" src="plate.png" alt=""><b>${esc(p)}</b></span>`;
+function card(t){return `<article class="tcard"><div><h3>${esc(t.name)}</h3>${bowl(t.price)}<div class="sum">${t.sum.map(s=>`<span>${esc(s)}</span>`).join('')}</div><div class="thumbs">${t.img.length?'':'<span class="soon">그림 준비 중</span>'}${t.img.map(k=>`<img src="${k}.jpg" data-k="${k}" alt="${esc(t.name)} 예시">`).join('')}</div></div><ul>${t.need.map(n=>`<li>${esc(n)}</li>`).join('')}${t.opt.map(n=>`<li class="opt">${esc(n)}</li>`).join('')}</ul></article>`}
 const plist=document.getElementById('plist'),vback=document.getElementById('vback'),typesEl=document.getElementById('types');
 let curTs=[];
 function showType(t){
  items=t.img.slice();N=items.length;step=360/N;cur=target=0;vel=0;foc=0;fv=0;engaged=false;
- ring.innerHTML=items.map(k=>`<div class="card" data-k="${k}"><img src="img/${k}.jpg" alt="" draggable="false"><img class="b" src="img/${k}.jpg" alt="" draggable="false"></div>`).join('');
+ ring.innerHTML=items.map(k=>`<div class="card" data-k="${k}"><img src="${k}.jpg" alt="" draggable="false"><img class="b" src="${k}.jpg" alt="" draggable="false"></div>`).join('');
  document.getElementById('vt').textContent=(curTs.length>1||t.cat==='MD')?`${t.cat} · ${t.name}`:t.cat;
  typesEl.innerHTML=card(t);plist.hidden=true;typesEl.hidden=false;stage.hidden=!N;vback.hidden=!(curTs.length>1||t.cat==='MD');
  V.scrollTop=0;layout();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
@@ -335,7 +335,7 @@ function showType(t){
 function showList(cat){
  cancelAnimationFrame(raf);N=0;ring.innerHTML='';stage.hidden=true;typesEl.hidden=true;vback.hidden=true;
  document.getElementById('vt').textContent=cat;
- plist.innerHTML=curTs.map((t,i)=>`<button class="pick" data-i="${i}"><div><h3>${esc(t.name)}</h3>${bowl(t.price)}<div class="row">${t.img.length?t.img.slice(0,4).map(k=>`<img src="img/${k}.jpg" alt="">`).join(''):'<span class="soon">그림 준비 중</span>'}</div></div><span class="go">보기 →</span></button>`).join('');
+ plist.innerHTML=curTs.map((t,i)=>`<button class="pick" data-i="${i}"><div><h3>${esc(t.name)}</h3>${bowl(t.price)}<div class="row">${t.img.length?t.img.slice(0,4).map(k=>`<img src="${k}.jpg" alt="">`).join(''):'<span class="soon">그림 준비 중</span>'}</div></div><span class="go">보기 →</span></button>`).join('');
  plist.hidden=false;V.scrollTop=0;
 }
 function open(cat,btn){
@@ -410,7 +410,7 @@ function tick(){
  raf=requestAnimationFrame(tick);
 }
 }
-(()=>{const h=document.documentElement;new Image().src='img/cursor2.png';
+(()=>{const h=document.documentElement;new Image().src='cursor2.png';
 addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')h.classList.add('press')},true);
 ['pointerup','pointercancel','blur'].forEach(t=>addEventListener(t,()=>h.classList.remove('press'),true));})();
 </script>
