@@ -6,8 +6,8 @@
 <title>시보 커미션</title>
 <meta name="claude:search" content="일러스트레이터 시보의 커미션 안내 웹사이트를 사진 앨범처럼 꾸민 페이지. 흰 바탕에 알록달록한 동양 문양이 떠다니고 뒤에서 커다란 눈이 깜빡이며, 왼쪽 눈을 누르면 컬러렌즈 모양 메뉴가 열리고 SD·MD·스티커 타입을 고르면 작업물이 3D 원형으로 돌아가는 앨범이 펼쳐진다. 빨강·비취색·분홍의 레트로 중화풍·일본 킷사텐 느낌, 도스샘물 픽셀 글꼴, 가격표와 메뉴판 같은 신청 안내. 커미션 시트, 포트폴리오, 링크 모음.">
 <style>
-@font-face{font-family:"PangMen";src:url(HanZi.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"DOSSaemmul";src:url(DOSSaemmul.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"PangMen";src:url(HanZi.woff2?v=3) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"DOSSaemmul";src:url(DOSSaemmul.woff2?v=3) format("woff2");font-weight:100 900;font-display:swap}
 /* VOICE  a keepsake photo album from a retro Chinese diner / Japanese kissaten — warm, playful, a little lucky
    IDEA   a dream-space album: oriental charms drift in white air, the left eye opens a lens menu onto a turning ring of photos
    PICTURE huge blinking eyes; left eye opens a type lens, right eye a link lens
@@ -286,8 +286,8 @@ const T=[
  {cat:'MD',name:'젓가락 타입',price:'4.0',sum:['포즈 자유'],img:['cs1','cs2','cs3','cs4','cs5','cs6','cs7','cs8'],
   need:['신청서에 캐릭터 자료, 표정 기입 부탁드립니다.','캐릭터만 있는 배경 투명화 파일도 전달드립니다.'],
   opt:['의상 오마카세 (2인) +0.4','빠른마감 +1.5']},
- {cat:'스티커 타입',name:'스티커 타입',price:'7.5',sum:['SD 2 + LD 2','랜덤 배치'],img:['st1','st2','st3','st4','st5','st6','st7','st8','st9'],
-  need:['구성 및 배치는 랜덤입니다.','기본 구성: SD 2 (오브제 위주의 SD) / LD 2 (전신·반신·두상 구성에 따라 다르게 들어갑니다).','캐릭터 자료 및 상징 아이템 4개 이상 첨부해 주세요. 상징 아이템은 배치에 따라 가감하며 작업합니다.'],
+ {cat:'MIX',name:'스티커 타입',price:'7.5',sum:['구성 오마카세','랜덤 배치'],img:['st1','st2','st3','st4','st5','st6','st7','st8','st9'],
+  need:['구성 및 배치는 랜덤입니다.','구성 오마카세입니다.','캐릭터 자료 및 상징 아이템 4개 이상 첨부해 주세요. 상징 아이템은 배치에 따라 가감하며 작업합니다.'],
   opt:['의상 오마카세 (2인) +0.5','빠른마감 (48시간 내) +2.0']},
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -427,7 +427,7 @@ let fromAll=false;
 function showAll(){
  cancelAnimationFrame(raf);N=0;ring.innerHTML='';stage.hidden=true;typesEl.hidden=true;vback.hidden=true;fromAll=false;
  document.getElementById('vt').textContent='타입 목록';
- plist.innerHTML='<div class="tgrid">'+T.map((t,i)=>`<button class="gi" data-t="${i}"><span class="gimg">${t.img.length?`<img src="${thumb(t)}.jpg" alt="">`:'<i>그림 준비 중</i>'}</span><span class="gcat">${esc(t.cat==='스티커 타입'?'스티커':t.cat)}</span><b>${esc(t.name)}</b></button>`).join('')+'</div>';
+ plist.innerHTML='<div class="tgrid">'+T.map((t,i)=>`<button class="gi" data-t="${i}"><span class="gimg">${t.img.length?`<img src="${thumb(t)}.jpg" alt="">`:'<i>그림 준비 중</i>'}</span><span class="gcat">${esc(t.cat)}</span><b>${esc(t.name)}</b></button>`).join('')+'</div>';
  plist.hidden=false;V.scrollTop=0;
 }
 vback.addEventListener('click',()=>fromAll?showAll():showList(curTs[0].cat));
